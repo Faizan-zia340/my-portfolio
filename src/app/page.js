@@ -1,427 +1,4 @@
-// "use client"
 
-// import { useState, useEffect } from "react"
-// import "./globals.css";
-// import {
-//   Github,
-//   Linkedin,
-//   Mail,
-//   Download,
-//   ArrowRight,
-//   Code2,
-//   MapPin,
-//   Sun,
-//   Moon,
-//   Menu,
-//   X,
-//   Globe,
-//   Star,
-//   Check,
-//   ArrowUpRight,
-// } from "lucide-react"
-
-// // Import new sections
-// import About from "../components/about"
-// import Experience from "../components/experience"
-// import Projects from "../components/projects"
-// import Skills from "../components/skills"
-// import Contact from "../components/contact"
-
-// export default function Home() {
-//   const [isDarkMode, setIsDarkMode] = useState(false)
-//   const [activeSection, setActiveSection] = useState("home")
-//   const [isMenuOpen, setIsMenuOpen] = useState(false)
-//   const [isVisible, setIsVisible] = useState(false)
-//   const [scrollY, setScrollY] = useState(0)
-
-//   useEffect(() => {
-//     setIsVisible(true)
-
-//     // Check system preference for dark mode
-//     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-//     setIsDarkMode(prefersDark)
-
-//     const handleScroll = () => {
-//       setScrollY(window.scrollY)
-
-//       // Active section detection
-//       const sections = ["home", "about", "experience", "projects", "skills", "contact"]
-//       const scrollPosition = window.scrollY + 100
-
-//       for (const section of sections) {
-//         const element = document.getElementById(section)
-//         if (element) {
-//           const offsetTop = element.offsetTop
-//           const offsetHeight = element.offsetHeight
-
-//           if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-//             setActiveSection(section)
-//             break
-//           }
-//         }
-//       }
-//     }
-
-//     window.addEventListener("scroll", handleScroll)
-//     return () => window.removeEventListener("scroll", handleScroll)
-//   }, [])
-
-//   useEffect(() => {
-//     if (isDarkMode) {
-//       document.documentElement.classList.add("dark")
-//     } else {
-//       document.documentElement.classList.remove("dark")
-//     }
-//   }, [isDarkMode])
-
-//   const toggleTheme = () => {
-//     setIsDarkMode(!isDarkMode)
-//   }
-
-//   const scrollToSection = (sectionId) => {
-//     // Removed : string type annotation
-//     const element = document.getElementById(sectionId)
-//     if (element) {
-//       element.scrollIntoView({ behavior: "smooth" })
-//       setIsMenuOpen(false)
-//     }
-//   }
-
-//   const navigationItems = [
-//     { id: "home", label: "Home" },
-//     { id: "about", label: "About" },
-//     { id: "experience", label: "Experience" },
-//     { id: "projects", label: "Projects" },
-//     { id: "skills", label: "Skills" },
-//     { id: "contact", label: "Contact" },
-//   ]
-
-//   return (
-//     <div
-//       className={`min-h-screen transition-all duration-500 ${
-//         isDarkMode
-//           ? "bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900"
-//           : "bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50"
-//       }`}
-//     >
-//       {/* Animated Background Elements */}
-//       <div className="fixed inset-0 -z-10 overflow-hidden">
-//         {isDarkMode ? (
-//           <>
-//             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-//             <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-pink-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-//             <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-blue-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
-//           </>
-//         ) : (
-//           <>
-//             <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/10 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-//             <div className="absolute top-1/3 right-1/4 w-64 h-64 bg-purple-500/10 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-//             <div className="absolute bottom-1/4 left-1/3 w-64 h-64 bg-pink-500/10 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
-//           </>
-//         )}
-//       </div>
-
-//       {/* Header */}
-//       <header
-//         className={`fixed top-0 z-50 w-full border-b transition-all duration-300 ${
-//           isDarkMode
-//             ? "border-gray-700/50 bg-gray-900/90 backdrop-blur-xl shadow-2xl shadow-purple-500/10"
-//             : "border-gray-200 bg-white/80 backdrop-blur-xl shadow-sm"
-//         }`}
-//       >
-//         <div className="container mx-auto px-6 py-4">
-//           <nav className="flex items-center justify-between">
-//             {/* Logo */}
-//             <div className="flex items-center space-x-3">
-//               <div
-//                 className={`w-10 h-10 rounded-lg flex items-center justify-center shadow-lg transition-all duration-300 group ${
-//                   isDarkMode
-//                     ? "bg-gradient-to-r from-purple-600 to-pink-600 shadow-purple-500/30 hover:shadow-purple-500/50"
-//                     : "bg-gradient-to-r from-blue-600 to-indigo-600 shadow-blue-500/20 hover:shadow-blue-500/40"
-//                 }`}
-//               >
-//                 <Code2 className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
-//               </div>
-//               <div>
-//                 <h1 className={`text-xl font-bold ${isDarkMode ? "text-gray-100" : "text-gray-900"}`}>
-//                   Muhammad Faizan Zia
-//                 </h1>
-//                 <p className={`text-sm ${isDarkMode ? "text-gray-400" : "text-gray-600"}`}>MERN Stack Developer</p>
-//               </div>
-//             </div>
-
-//             {/* Desktop Navigation */}
-//             <div className="hidden lg:flex items-center space-x-8">
-//               {navigationItems.map(({ id, label }) => (
-//                 <button
-//                   key={id}
-//                   onClick={() => scrollToSection(id)}
-//                   className={`text-sm font-medium transition-all duration-200 relative px-2 py-1 hover:scale-105 ${
-//                     activeSection === id
-//                       ? `${isDarkMode ? "text-gray-100" : "text-gray-900"} after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-gradient-to-r ${isDarkMode ? "after:from-purple-500 after:to-pink-600" : "after:from-blue-600 after:to-indigo-700"}`
-//                       : `${isDarkMode ? "text-gray-400 hover:text-gray-100" : "text-gray-600 hover:text-gray-900"}`
-//                   }`}
-//                 >
-//                   {label}
-//                 </button>
-//               ))}
-//             </div>
-
-//             {/* Actions */}
-//             <div className="flex items-center space-x-4">
-//               <button
-//                 onClick={toggleTheme}
-//                 className={`p-2 rounded-lg transition-all duration-200 hover:scale-110 ${
-//                   isDarkMode ? "text-gray-400 hover:text-gray-100" : "text-gray-600 hover:text-gray-900"
-//                 }`}
-//               >
-//                 {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-//               </button>
-
-//               <button
-//                 className={`hidden md:flex items-center px-4 py-2 rounded-lg text-white text-sm font-medium transition-all duration-300 hover:scale-105 ${
-//                   isDarkMode
-//                     ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg shadow-purple-500/25"
-//                     : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
-//                 }`}
-//               >
-//                 <Download className="w-4 h-4 mr-2" />
-//                 Resume
-//               </button>
-
-//               {/* Mobile Menu Button */}
-//               <button
-//                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-//                 className={`lg:hidden p-2 rounded-lg ${isDarkMode ? "text-gray-400 hover:text-gray-100" : "text-gray-600 hover:text-gray-900"}`}
-//               >
-//                 {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-//               </button>
-//             </div>
-//           </nav>
-
-//           {/* Mobile Menu */}
-//           {isMenuOpen && (
-//             <div
-//               className={`lg:hidden mt-4 p-4 rounded-lg border animate-fade-in ${
-//                 isDarkMode
-//                   ? "bg-gray-800/90 backdrop-blur-xl border-gray-700/50 shadow-2xl shadow-purple-500/10"
-//                   : "bg-white/80 backdrop-blur-xl border-gray-200 shadow-lg"
-//               }`}
-//             >
-//               <div className="flex flex-col space-y-3">
-//                 {navigationItems.map(({ id, label }) => (
-//                   <button
-//                     key={id}
-//                     onClick={() => scrollToSection(id)}
-//                     className={`text-left py-2 px-3 rounded-md transition-colors flex items-center ${
-//                       activeSection === id
-//                         ? `${isDarkMode ? "text-gray-100 bg-gradient-to-r from-purple-600/20 to-pink-600/20" : "text-gray-900 bg-gradient-to-r from-blue-600/10 to-indigo-600/10"}`
-//                         : `${isDarkMode ? "text-gray-400 hover:text-gray-100 hover:bg-gray-800" : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"}`
-//                     }`}
-//                   >
-//                     {label}
-//                     {activeSection === id && <ArrowRight className="w-4 h-4 ml-auto" />}
-//                   </button>
-//                 ))}
-//                 <button
-//                   className={`mt-4 w-full flex items-center justify-center px-4 py-2 rounded-lg text-white text-sm font-medium ${
-//                     isDarkMode
-//                       ? "bg-gradient-to-r from-purple-600 to-pink-600"
-//                       : "bg-gradient-to-r from-blue-600 to-indigo-600"
-//                   }`}
-//                 >
-//                   <Download className="w-4 h-4 mr-2" />
-//                   Resume
-//                 </button>
-//               </div>
-//             </div>
-//           )}
-//         </div>
-//       </header>
-
-//       {/* Hero Section */}
-//       <section id="home" className="pt-32 pb-16 px-6 min-h-screen flex items-center">
-//         <div className="container mx-auto">
-//           <div className="grid lg:grid-cols-2 gap-12 items-center">
-//             {/* Left Content */}
-//             <div className={`space-y-8 ${isVisible ? "animate-slide-in-left" : "opacity-0"}`}>
-//               <div className="space-y-4">
-//                 <div
-//                   className={`flex items-center space-x-2 animate-pulse ${
-//                     isDarkMode ? "text-purple-400" : "text-blue-600"
-//                   }`}
-//                 >
-//                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-//                   <span className="text-sm font-medium">Available for opportunities</span>
-//                 </div>
-
-//                 <h1
-//                   className={`text-5xl lg:text-6xl font-bold leading-tight ${
-//                     isDarkMode ? "text-gray-100" : "text-gray-900"
-//                   }`}
-//                 >
-//                   Muhammad Faizan Zia
-//                   <span
-//                     className={`block bg-gradient-to-r bg-clip-text text-transparent animate-gradient ${
-//                       isDarkMode ? "from-purple-500 to-pink-600" : "from-blue-600 to-indigo-700"
-//                     }`}
-//                     style={{ backgroundSize: "200% 200%" }}
-//                   >
-//                     MERN Stack Developer
-//                   </span>
-//                 </h1>
-
-//                 <p className={`text-xl leading-relaxed max-w-2xl ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>
-//                   A passionate MERN stack developer from Pakistan, specializing in modern web applications with React,
-//                   Node.js, and MongoDB. Currently working on innovative projects like SMIT-LMS and E-DIGIshop.
-//                 </p>
-//               </div>
-
-//               <div className="flex flex-wrap items-center gap-6 text-sm">
-//                 <div className="flex items-center space-x-2">
-//                   <MapPin className={`w-4 h-4 ${isDarkMode ? "text-gray-400" : "text-gray-600"}`} />
-//                   <span className={isDarkMode ? "text-gray-400" : "text-gray-600"}>Pakistan</span>
-//                 </div>
-//                 <div className="flex items-center space-x-2">
-//                   <Globe className={`w-4 h-4 ${isDarkMode ? "text-gray-400" : "text-gray-600"}`} />
-//                   <span className={isDarkMode ? "text-gray-400" : "text-gray-600"}>Remote Available</span>
-//                 </div>
-//               </div>
-
-//               <div className="flex flex-col sm:flex-row gap-4">
-//                 <button
-//                   onClick={() => scrollToSection("contact")}
-//                   className={`px-8 py-3 rounded-lg text-white font-medium transition-all duration-300 hover:scale-105 group flex items-center justify-center ${
-//                     isDarkMode
-//                       ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg shadow-purple-500/25"
-//                       : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
-//                   }`}
-//                 >
-//                   Get In Touch
-//                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-//                 </button>
-//                 <button
-//                   onClick={() => scrollToSection("projects")}
-//                   className={`px-8 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 group flex items-center justify-center border ${
-//                     isDarkMode
-//                       ? "border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white hover:border-purple-500"
-//                       : "border-gray-300 text-gray-700 hover:bg-gray-100"
-//                   }`}
-//                 >
-//                   View My Work
-//                   <ArrowUpRight className="w-4 h-4 ml-2 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
-//                 </button>
-//               </div>
-
-//               <div className="flex items-center space-x-6 pt-4">
-//                 {[
-//                   { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
-//                   { icon: Linkedin, href: "https://www.linkedin.com/in/faizan-zia-289541255/", label: "LinkedIn" },
-//                   { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
-//                 ].map(({ icon: Icon, href, label }) => (
-//                   <a
-//                     key={label}
-//                     href={href}
-//                     target="_blank"
-//                     rel="noopener noreferrer"
-//                     className={`transition-all duration-200 hover:scale-125 transform ${
-//                       isDarkMode ? "text-gray-400 hover:text-purple-400" : "text-gray-600 hover:text-blue-600"
-//                     }`}
-//                     aria-label={label}
-//                   >
-//                     <Icon className="w-6 h-6" />
-//                   </a>
-//                 ))}
-//               </div>
-//             </div>
-
-//             {/* Right Content - Image Placeholder */}
-//             <div className={`relative ${isVisible ? "animate-slide-in-right" : "opacity-0"}`}>
-//               <div className="relative">
-//                 <div
-//                   className={`absolute inset-0 rounded-2xl transform rotate-6 opacity-20 blur-lg bg-gradient-to-r ${
-//                     isDarkMode ? "from-purple-500 to-pink-600" : "from-blue-600 to-indigo-700"
-//                   }`}
-//                 ></div>
-//                 <div
-//                   className={`relative p-8 rounded-2xl transform hover:scale-105 transition-transform duration-300 border-2 ${
-//                     isDarkMode
-//                       ? "bg-gray-800/90 backdrop-blur-xl border-gray-700/50 hover:border-purple-500/50 shadow-2xl shadow-purple-500/10"
-//                       : "bg-white/80 backdrop-blur-xl border-gray-200 hover:border-blue-500 shadow-lg hover:shadow-xl"
-//                   }`}
-//                 >
-//                   <div className="w-full h-96 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 rounded-xl flex items-center justify-center">
-//                     <div className="text-center">
-//                       <div
-//                         className={`w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center ${
-//                           isDarkMode ? "bg-purple-600" : "bg-blue-600"
-//                         }`}
-//                       >
-//                         <Code2 className="w-10 h-10 text-white" />
-//                       </div>
-//                       <p className={`text-lg font-medium ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>
-//                         Professional Photo
-//                       </p>
-//                       <p className={`text-sm ${isDarkMode ? "text-gray-400" : "text-gray-500"}`}>Coming Soon</p>
-//                     </div>
-//                   </div>
-
-//                   {/* Floating badges */}
-//                   <div
-//                     className={`absolute -top-4 -right-4 px-4 py-2 rounded-full shadow-lg transform rotate-3 hover:rotate-0 transition-transform duration-300 text-white bg-gradient-to-r ${
-//                       isDarkMode ? "from-purple-500 to-pink-600" : "from-blue-600 to-indigo-700"
-//                     }`}
-//                   >
-//                     <div className="flex items-center space-x-1">
-//                       <Star className="w-4 h-4" />
-//                       <span className="text-sm font-medium">Top Rated</span>
-//                     </div>
-//                   </div>
-
-//                   <div className="absolute -bottom-4 -left-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-full shadow-lg transform -rotate-3 hover:rotate-0 transition-transform duration-300">
-//                     <div className="flex items-center space-x-1">
-//                       <Check className="w-4 h-4" />
-//                       <span className="text-sm font-medium">Available</span>
-//                     </div>
-//                   </div>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* About Section */}
-//       <About isDarkMode={isDarkMode} />
-
-//       {/* Experience Section */}
-//       <Experience isDarkMode={isDarkMode} />
-
-//       {/* Projects Section */}
-//       <Projects isDarkMode={isDarkMode} />
-
-//       {/* Skills Section */}
-//       <Skills isDarkMode={isDarkMode} />
-
-//       {/* Contact Section */}
-//       <Contact isDarkMode={isDarkMode} />
-
-//       {/* Scroll to top button */}
-//       <button
-//         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-//         className={`fixed bottom-6 right-6 w-12 h-12 rounded-full text-white flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 z-50 ${
-//           scrollY > 300 ? "opacity-100" : "opacity-0 pointer-events-none"
-//         } ${
-//           isDarkMode
-//             ? "bg-gradient-to-r from-purple-500 to-pink-600 shadow-purple-500/20 hover:shadow-purple-500/40"
-//             : "bg-gradient-to-r from-blue-600 to-indigo-700 shadow-blue-500/20 hover:shadow-blue-500/40"
-//         }`}
-//       >
-//         <ArrowUpRight className="w-6 h-6" />
-//       </button>
-//     </div>
-//   )
-// }
 "use client"
 
 import { Button } from "@/components/ui/button"
@@ -588,8 +165,8 @@ export default function Home() {
                 <Code2 className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
               </div>
               <div>
-                <h1 className={`text-xl font-bold ${themeClasses.text}`}>Your Name</h1>
-                <p className={`text-sm ${themeClasses.textMuted}`}>Your Job Title</p>
+                <h1 className={`text-xl font-bold ${themeClasses.text}`}>Muhammad Faizan</h1>
+                <p className={`text-sm ${themeClasses.textMuted}`}>Mern Stack Developer</p>
               </div>
             </div>
             {/* Desktop Navigation */}
@@ -1111,28 +688,30 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              {
-                title: "Solar Saver Dashboard",
-                description: "React-based solar energy dashboard with optimized build (Vite).",
-                image: "/placeholder.svg?height=300&width=400&text=Solar+Saver+Dashboard",
-                technologies: ["React.js", "Vite", "Tailwind CSS"],
-                github: "https://github.com/Faizan-zia340/Solar-Saver-Dashboard", // Placeholder, update if specific link exists
-                live: "#", // Placeholder for live link
-                featured: true,
-                stats: {
-                  optimization: "High",
-                  performance: "Fast",
-                  design: "Modern",
-                  usability: "Intuitive",
-                },
-              },
+              
+             {
+  title: "Solar Saver Dashboard",
+  description: "React-based solar energy dashboard with optimized build (Vite).",
+  image: "/images/solar-saver-dashboard.png", // ✅ Corrected path
+  technologies: ["React.js", "Vite", "Tailwind CSS"],
+  github: "", // Add link if available
+  live: "https://solar-saver-react.vercel.app/",
+  featured: true,
+  stats: {
+    optimization: "High",
+    performance: "Fast",
+    design: "Modern",
+    usability: "Intuitive",
+  },
+},
+
               {
                 title: "SMIT-LMS Front-End",
                 description: "Responsive course listings and sidebar in React.",
-                image: "/placeholder.svg?height=300&width=400&text=SMIT-LMS+Front-End",
+                image: "",
                 technologies: ["React.js", "Tailwind CSS"],
-                github: "https://github.com/Faizan-zia340/SMIT-LMS-Front-End", // Placeholder, update if specific link exists
-                live: "#", // Placeholder for live link
+                github: "https://github.com/Faizan-zia340/smit_micro_finance", // Placeholder, update if specific link exists
+                live: "https://smitmicrofinance.vercel.app/", // Placeholder for live link
                 featured: false,
                 stats: {
                   responsiveness: "Excellent",
@@ -1319,13 +898,13 @@ export default function Home() {
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className={`text-4xl font-bold ${themeClasses.text} mb-4 relative inline-block`}>
-              Let's Work Together
+              Let us Work Together
               <span
                 className={`absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r ${themeClasses.accent} transform scale-x-50 group-hover:scale-x-100 transition-transform`}
               ></span>
             </h2>
             <p className={`text-xl ${themeClasses.textMuted} max-w-2xl mx-auto`}>
-              I'm always interested in new opportunities and exciting projects. Let's discuss how we can bring your
+              I am always interested in new opportunities and exciting projects. Let us discuss how we can bring your
               ideas to life.
             </p>
           </div>
