@@ -23,7 +23,7 @@ export default function Contact({ isDarkMode }) {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div className={`space-y-8 ${isVisible ? "animate-slide-in-left" : "opacity-0"}`}>
             <p className={`text-lg leading-relaxed ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>
-              Have a project in mind or just want to say hello? Feel free to reach out! I'm always open to discussing
+              Have a project in mind or just want to say hello? Feel free to reach out! I am always open to discussing
               new opportunities and collaborations.
             </p>
             <div className="space-y-4">
@@ -38,7 +38,7 @@ export default function Contact({ isDarkMode }) {
               </div>
               <div className="flex items-center space-x-4">
                 <Phone className={`w-6 h-6 ${isDarkMode ? "text-purple-400" : "text-blue-600"}`} />
-                <span className={`text-lg ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>+92 300 1234567</span>
+                <span className={`text-lg ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>+92 3408730384</span>
               </div>
               <div className="flex items-center space-x-4">
                 <MapPin className={`w-6 h-6 ${isDarkMode ? "text-purple-400" : "text-blue-600"}`} />

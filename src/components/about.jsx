@@ -23,7 +23,7 @@ export default function About({ isDarkMode }) {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className={`space-y-6 ${isVisible ? "animate-slide-in-left" : "opacity-0"}`}>
             <p className={`text-lg leading-relaxed ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>
-              Hello! I'm Muhammad Faizan Zia, a dedicated MERN Stack Developer with a passion for building robust and
+              Hello! I am Muhammad Faizan Zia, a dedicated MERN Stack Developer with a passion for building robust and
               scalable web applications. My journey in web development began with a fascination for how digital
               experiences are crafted, leading me to dive deep into JavaScript, React, Node.js, and MongoDB.
             </p>
