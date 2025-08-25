@@ -195,13 +195,22 @@ export default function Home() {
               >
                 {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </Button>
-              <Button
-                size="sm"
-                className={`${themeClasses.button} text-white hidden md:flex transition-all duration-300 hover:scale-105`}
-              >
-                <Download className="w-4 h-4 mr-2" />
-                Resume
-              </Button>
+       <Button
+  size="sm"
+  className={`${themeClasses.button} text-white hidden md:flex transition-all duration-300 hover:scale-105`}
+>
+  <a
+    href="images/Faizan Resume.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex items-center"
+  >
+    <Download className="w-4 h-4 mr-2" />
+    Resume
+  </a>
+</Button>
+
+
               {/* Mobile Menu Button */}
               <Button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -409,12 +418,12 @@ export default function Home() {
             <h2 className={`text-4xl font-bold ${themeClasses.text} mb-4 relative inline-block`}>
               Professional Journey
               <span
-                className={`absolute -bottom-2 left-0 w- h-1 bg-gradient-to-r ${themeClasses.accent} transform scale-x-50 group-hover:scale-x-100 transition-transform`}
+                className={`absolute -bottom-2 left-0  h-1 bg-gradient-to-r ${themeClasses.accent} transform scale-x-50 group-hover:scale-x-100 transition-transform`}
               ></span>
             </h2>
             <p className={`text-xl ${themeClasses.textMuted}`}>Building the future, one project at a time</p>
           </div>
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-6xl mx-1">
             {/* Experience Timeline */}
             <div className="relative">
               {/* Timeline line - Hidden on mobile, visible on desktop */}
@@ -543,7 +552,7 @@ export default function Home() {
                     { icon: Check, text: "Gained exposure to a versatile programming language." },
                   ],
                   metrics: {
-                    fundamentals: "Strong",
+                    fundamentals: "Strong", 
                     applications: "Basic",
                     versatility: "Explored",
                     knowledge: "Expanded",
@@ -689,10 +698,42 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               
-             {
+               {
+                title: "E-digi-shop",
+                description:
+                  "E-commerce website with firebase with optimized build (Vite).",
+                image: "/images/e-digi-shop.png",
+                technologies: ["JavaScript", "HTML", "CSS", "DOM Manipulation","Firebase"],
+                github: "https://github.com/Faizan-zia340/E-Digi-Shop", // Placeholder, update if specific link exists
+                live: "#", // Placeholder for live link
+                featured: false,
+                stats: {
+                  interactivity: "High",
+                  fundamentals: "Strong",
+                  learning: "Practical",
+                  variety: "Diverse",
+                },
+              },
+                 {
+                title: "Micro_Finance_App",
+                description:
+                  "Collection of small JavaScript applications: Stopwatch, clock, calculator, and timer using DOM and events.",
+                image: "/images/microfinance.png",
+                technologies: ["JavaScript", "HTML", "CSS", "DOM Manipulation"],
+                github: "https://github.com/Faizan-zia340/Mini-JavaScript-Apps", // Placeholder, update if specific link exists
+                live: "https://smitmicrofinance.vercel.app/", // Placeholder for live link
+                featured: false,
+                stats: {
+                  interactivity: "High",
+                  fundamentals: "Strong",
+                  learning: "Practical",
+                  variety: "Diverse",
+                },
+              },
+               {
   title: "Solar Saver Dashboard",
   description: "React-based solar energy dashboard with optimized build (Vite).",
-  image: "/images/solar-saver-dashboard.png", // ✅ Corrected path
+  image: "/images/solar-saver-dashboard.png", 
   technologies: ["React.js", "Vite", "Tailwind CSS"],
   github: "", // Add link if available
   live: "https://solar-saver-react.vercel.app/",
@@ -706,12 +747,12 @@ export default function Home() {
 },
 
               {
-                title: "SMIT-LMS Front-End",
-                description: "Responsive course listings and sidebar in React.",
-                image: "",
-                technologies: ["React.js", "Tailwind CSS"],
-                github: "https://github.com/Faizan-zia340/smit_micro_finance", // Placeholder, update if specific link exists
-                live: "https://smitmicrofinance.vercel.app/", // Placeholder for live link
+                title: "Al-Misbah Website",
+                description: "a mixture of javascript,css and html.",
+                image: "/images/al-misbah.png",
+                technologies: ["Bootstrap", "CSS"],
+                github: "https://github.com/Faizan-zia340/Al-Misbah-web.git", // Placeholder, update if specific link exists
+                live: "https://al-misbah-web.vercel.app/", // Placeholder for live link
                 featured: false,
                 stats: {
                   responsiveness: "Excellent",
@@ -721,11 +762,11 @@ export default function Home() {
                 },
               },
               {
-                title: "Budget Tracker",
-                description: "Expense tracker with local storage and validation.",
-                image: "/placeholder.svg?height=300&width=400&text=Budget+Tracker",
-                technologies: ["JavaScript", "HTML", "CSS", "Local Storage"],
-                github: "https://github.com/Faizan-zia340/Budget-Tracker", // Placeholder, update if specific link exists
+                title: "Spot-finder",
+                description: "mixture of html ,css ,bootstrap .",
+                image: "/images/spotfinder.png",
+                technologies: [ "HTML", "CSS"],
+                github: "https://github.com/Faizan-zia340/SpotFinder.Clone", // Placeholder, update if specific link exists
                 live: "#", // Placeholder for live link
                 featured: false,
                 stats: {
@@ -736,12 +777,12 @@ export default function Home() {
                 },
               },
               {
-                title: "Mini JavaScript Apps",
+                title: "solicitor",
                 description:
-                  "Collection of small JavaScript applications: Stopwatch, clock, calculator, and timer using DOM and events.",
-                image: "/placeholder.svg?height=300&width=400&text=Mini+JS+Apps",
+                  "a mixture of bootsrap css hmtl.",
+                image: "/images/solicitor.png",
                 technologies: ["JavaScript", "HTML", "CSS", "DOM Manipulation"],
-                github: "https://github.com/Faizan-zia340/Mini-JavaScript-Apps", // Placeholder, update if specific link exists
+                github: "https://github.com/Faizan-zia340/Solicitor_Clone", // Placeholder, update if specific link exists
                 live: "#", // Placeholder for live link
                 featured: false,
                 stats: {
@@ -751,6 +792,7 @@ export default function Home() {
                   variety: "Diverse",
                 },
               },
+             
             ].map((project, index) => (
               <Card
                 key={index}
