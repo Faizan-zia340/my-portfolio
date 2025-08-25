@@ -705,7 +705,7 @@ export default function Home() {
                 image: "/images/e-digi-shop.png",
                 technologies: ["JavaScript", "HTML", "CSS", "DOM Manipulation","Firebase"],
                 github: "https://github.com/Faizan-zia340/E-Digi-Shop", // Placeholder, update if specific link exists
-                live: "#", // Placeholder for live link
+                live: "https://e-digi-shop.vercel.app/", // Placeholder for live link
                 featured: false,
                 stats: {
                   interactivity: "High",
@@ -720,7 +720,7 @@ export default function Home() {
                   "Collection of small JavaScript applications: Stopwatch, clock, calculator, and timer using DOM and events.",
                 image: "/images/microfinance.png",
                 technologies: ["JavaScript", "HTML", "CSS", "DOM Manipulation"],
-                github: "https://github.com/Faizan-zia340/Mini-JavaScript-Apps", // Placeholder, update if specific link exists
+                github: "https://github.com/Faizan-zia340/smit_micro_finance", // Placeholder, update if specific link exists
                 live: "https://smitmicrofinance.vercel.app/", // Placeholder for live link
                 featured: false,
                 stats: {
@@ -735,7 +735,7 @@ export default function Home() {
   description: "React-based solar energy dashboard with optimized build (Vite).",
   image: "/images/solar-saver-dashboard.png", 
   technologies: ["React.js", "Vite", "Tailwind CSS"],
-  github: "", // Add link if available
+  github: "https://github.com/Faizan-zia340/solar-saver-react", // Add link if available
   live: "https://solar-saver-react.vercel.app/",
   featured: true,
   stats: {
@@ -767,7 +767,7 @@ export default function Home() {
                 image: "/images/spotfinder.png",
                 technologies: [ "HTML", "CSS"],
                 github: "https://github.com/Faizan-zia340/SpotFinder.Clone", // Placeholder, update if specific link exists
-                live: "#", // Placeholder for live link
+                live: "https://spot-finder-clone.vercel.app/", // Placeholder for live link
                 featured: false,
                 stats: {
                   data: "Persistent",
@@ -783,7 +783,7 @@ export default function Home() {
                 image: "/images/solicitor.png",
                 technologies: ["JavaScript", "HTML", "CSS", "DOM Manipulation"],
                 github: "https://github.com/Faizan-zia340/Solicitor_Clone", // Placeholder, update if specific link exists
-                live: "#", // Placeholder for live link
+                live: "https://solicitor-clone.vercel.app/", // Placeholder for live link
                 featured: false,
                 stats: {
                   interactivity: "High",
