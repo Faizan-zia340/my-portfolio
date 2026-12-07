@@ -63,7 +63,7 @@ const TIMELINE = [
     ],
   },
   {
-    title: "Cloud Data Engineer",
+    title: "Data Engineer",
     company: "Personal CDE Projects",
     icon: Cloud,
     period: "2025 – Present",
@@ -80,12 +80,12 @@ const TIMELINE = [
     ],
   },
   {
-    title: "Multi Data Engineering",
+    title: "Multi Cloud Data Engineering",
     company: "Saylani IT Training Programme (Batch-3)",
     icon: Cloud,
     period: "Aug 2025 – May 2026",
     current: false,
-    description: "Nine-month Multi Data Engineering training program, with a certificate issued by Saylani Welfare International Trust.",
+    description: "Nine-month Multi Cloud Data Engineering training program, with a certificate issued by Saylani Welfare International Trust.",
     technologies: [],
     achievements: [
       { icon: Check, text: "Completed the full 9-month program (certificate no. SMIT/2025/MCDE/B3/465811)." },
