@@ -1,135 +1,240 @@
 "use client"
 
-import { Mail, Phone, MapPin, ArrowRight } from "lucide-react"
-import { useState, useEffect } from "react"
+import { useState } from "react"
+import { motion } from "framer-motion"
+import { Mail, Phone, MapPin, Github, Linkedin, ArrowRight, Check } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { api } from "@/lib/api"
 
-export default function Contact({ isDarkMode }) {
-  const [isVisible, setIsVisible] = useState(false)
+const CONTACT_LINKS = [
+  { icon: Mail, label: "Email", value: "ziafaizan340@gmail.com", href: "mailto:ziafaizan340@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+92 340 8730384", href: "tel:+923408730384" },
+  { icon: MapPin, label: "Location", value: "Karachi, Pakistan", href: "https://maps.google.com/?q=Karachi,Pakistan" },
+]
 
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
+const SOCIALS = [
+  { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/faizan-zia-289541255/", label: "LinkedIn" },
+  { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
+]
+
+const initialForm = { firstName: "", lastName: "", email: "", subject: "", message: "" }
+
+export default function Contact() {
+  const [form, setForm] = useState(initialForm)
+  const [errors, setErrors] = useState({})
+  const [status, setStatus] = useState("idle") // idle | sending | sent | error
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setForm((f) => ({ ...f, [name]: value }))
+    setErrors((err) => ({ ...err, [name]: undefined }))
+  }
+
+  const validate = () => {
+    const next = {}
+    if (!form.firstName.trim()) next.firstName = "Required"
+    if (!form.email.trim()) next.email = "Required"
+    else if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Enter a valid email"
+    if (!form.message.trim()) next.message = "Required"
+    setErrors(next)
+    return Object.keys(next).length === 0
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!validate()) return
+
+    setStatus("sending")
+    try {
+      // Sends to the Node/Express + MongoDB backend in /backend.
+      // If it's unreachable (e.g. not deployed yet), fall back to
+      // opening the visitor's mail client so the message isn't lost.
+      await api.submitContact(form)
+      setStatus("sent")
+      setForm(initialForm)
+    } catch (err) {
+      const subject = encodeURIComponent(form.subject || `Portfolio message from ${form.firstName}`)
+      const body = encodeURIComponent(
+        `${form.message}\n\n— ${form.firstName} ${form.lastName}\n${form.email}`
+      )
+      window.location.href = `mailto:ziafaizan340@gmail.com?subject=${subject}&body=${body}`
+      setStatus("sent")
+      setForm(initialForm)
+    } finally {
+      setTimeout(() => setStatus("idle"), 4000)
+    }
+  }
 
   return (
-    <section id="contact" className="py-20 px-6">
+    <section id="contact" className="py-28 px-6">
       <div className="container mx-auto">
-        <h2
-          className={`text-4xl font-bold text-center mb-12 ${
-            isDarkMode ? "text-gray-100" : "text-gray-900"
-          } ${isVisible ? "animate-fade-in" : "opacity-0"}`}
-        >
-          Get In Touch
-        </h2>
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <div className={`space-y-8 ${isVisible ? "animate-slide-in-left" : "opacity-0"}`}>
-            <p className={`text-lg leading-relaxed ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>
-              Have a project in mind or just want to say hello? Feel free to reach out! I am always open to discussing
-              new opportunities and collaborations.
-            </p>
-            <div className="space-y-4">
-              <div className="flex items-center space-x-4">
-                <Mail className={`w-6 h-6 ${isDarkMode ? "text-purple-400" : "text-blue-600"}`} />
-                <a
-                  href="mailto:ziafaizan340@gmail.com"
-                  className={`text-lg ${isDarkMode ? "text-gray-300" : "text-gray-700"} hover:underline`}
-                >
-                  ziafaizan340@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center space-x-4">
-                <Phone className={`w-6 h-6 ${isDarkMode ? "text-purple-400" : "text-blue-600"}`} />
-                <span className={`text-lg ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>+92 3408730384</span>
-              </div>
-              <div className="flex items-center space-x-4">
-                <MapPin className={`w-6 h-6 ${isDarkMode ? "text-purple-400" : "text-blue-600"}`} />
-                <span className={`text-lg ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>Pakistan</span>
-              </div>
-            </div>
-          </div>
+        <div className="mb-16 max-w-2xl">
+          <p className="font-display text-xs text-amber mb-3 section-eyebrow">06 / contact</p>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
+            Let&apos;s build something
+          </h2>
+          <p className="text-ink-muted text-lg leading-relaxed">
+            Open to new opportunities and interesting projects — reach out any way that works
+            for you.
+          </p>
+        </div>
 
-          <div className={`relative ${isVisible ? "animate-slide-in-right" : "opacity-0"}`}>
-            <div
-              className={`relative p-8 rounded-2xl shadow-lg border-2 ${
-                isDarkMode
-                  ? "bg-gray-800/90 backdrop-blur-xl border-gray-700/50"
-                  : "bg-white/80 backdrop-blur-xl border-gray-200"
-              }`}
-            >
-              <form className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className={`block text-sm font-medium mb-2 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    className={`w-full p-3 rounded-md border ${
-                      isDarkMode
-                        ? "bg-gray-700 border-gray-600 text-gray-100 focus:border-purple-500"
-                        : "bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500"
-                    } focus:ring-2 focus:ring-offset-2 ${
-                      isDarkMode ? "focus:ring-purple-500/50" : "focus:ring-blue-500/50"
-                    } outline-none`}
-                    placeholder="Your Name"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className={`block text-sm font-medium mb-2 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    className={`w-full p-3 rounded-md border ${
-                      isDarkMode
-                        ? "bg-gray-700 border-gray-600 text-gray-100 focus:border-purple-500"
-                        : "bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500"
-                    } focus:ring-2 focus:ring-offset-2 ${
-                      isDarkMode ? "focus:ring-purple-500/50" : "focus:ring-blue-500/50"
-                    } outline-none`}
-                    placeholder="Your Email"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="message"
-                    className={`block text-sm font-medium mb-2 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    rows="5"
-                    className={`w-full p-3 rounded-md border ${
-                      isDarkMode
-                        ? "bg-gray-700 border-gray-600 text-gray-100 focus:border-purple-500"
-                        : "bg-gray-50 border-gray-300 text-gray-900 focus:border-blue-500"
-                    } focus:ring-2 focus:ring-offset-2 ${
-                      isDarkMode ? "focus:ring-purple-500/50" : "focus:ring-blue-500/50"
-                    } outline-none`}
-                    placeholder="Your Message"
-                  ></textarea>
-                </div>
-                <button
-                  type="submit"
-                  className={`w-full px-6 py-3 rounded-lg text-white font-medium transition-all duration-300 hover:scale-105 group flex items-center justify-center ${
-                    isDarkMode
-                      ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg shadow-purple-500/25"
-                      : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
-                  }`}
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45 }}
+            className="space-y-8"
+          >
+            <div className="space-y-4">
+              {CONTACT_LINKS.map(({ icon: Icon, label, value, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="flex items-center gap-4 p-4 rounded-lg border border-transparent hover:border-amber/40 hover:bg-surface transition-colors group"
                 >
-                  Send Message
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </form>
+                  <div className="w-11 h-11 rounded-lg bg-surface-2 border border-line flex items-center justify-center group-hover:border-amber/50 transition-colors shrink-0">
+                    <Icon className="w-5 h-5 text-amber" />
+                  </div>
+                  <div>
+                    <p className="font-display text-xs text-ink-muted">{label}</p>
+                    <p className="text-ink">{value}</p>
+                  </div>
+                </a>
+              ))}
             </div>
-          </div>
+
+            <div className="flex gap-4">
+              {SOCIALS.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-11 h-11 rounded-lg bg-surface-2 border border-line flex items-center justify-center hover:border-amber/50 hover:text-amber transition-colors text-ink-muted"
+                >
+                  <Icon className="w-5 h-5" />
+                </a>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+          >
+            <Card className="bg-surface border-line">
+              <CardContent className="p-6 md:p-8">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="firstName" className="block text-sm text-ink mb-1.5">
+                        First name
+                      </label>
+                      <input
+                        id="firstName"
+                        name="firstName"
+                        value={form.firstName}
+                        onChange={handleChange}
+                        className="w-full px-4 py-2.5 rounded-lg border border-line bg-surface-2 text-ink placeholder:text-ink-muted/50 focus:border-amber outline-none transition-colors"
+                        placeholder="John"
+                      />
+                      {errors.firstName && <p className="text-xs text-amber mt-1">{errors.firstName}</p>}
+                    </div>
+                    <div>
+                      <label htmlFor="lastName" className="block text-sm text-ink mb-1.5">
+                        Last name
+                      </label>
+                      <input
+                        id="lastName"
+                        name="lastName"
+                        value={form.lastName}
+                        onChange={handleChange}
+                        className="w-full px-4 py-2.5 rounded-lg border border-line bg-surface-2 text-ink placeholder:text-ink-muted/50 focus:border-amber outline-none transition-colors"
+                        placeholder="Doe"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-sm text-ink mb-1.5">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2.5 rounded-lg border border-line bg-surface-2 text-ink placeholder:text-ink-muted/50 focus:border-amber outline-none transition-colors"
+                      placeholder="john@example.com"
+                    />
+                    {errors.email && <p className="text-xs text-amber mt-1">{errors.email}</p>}
+                  </div>
+
+                  <div>
+                    <label htmlFor="subject" className="block text-sm text-ink mb-1.5">
+                      Subject
+                    </label>
+                    <input
+                      id="subject"
+                      name="subject"
+                      value={form.subject}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2.5 rounded-lg border border-line bg-surface-2 text-ink placeholder:text-ink-muted/50 focus:border-amber outline-none transition-colors"
+                      placeholder="Project discussion"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-sm text-ink mb-1.5">
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={5}
+                      value={form.message}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2.5 rounded-lg border border-line bg-surface-2 text-ink placeholder:text-ink-muted/50 focus:border-amber outline-none transition-colors resize-none"
+                      placeholder="Tell me about your project..."
+                    />
+                    {errors.message && <p className="text-xs text-amber mt-1">{errors.message}</p>}
+                  </div>
+
+                  <Button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="w-full bg-amber text-void font-display font-semibold hover:bg-amber/90 group"
+                  >
+                    {status === "sent" ? (
+                      <>
+                        <Check className="w-4 h-4 mr-2" /> Message sent
+                      </>
+                    ) : status === "sending" ? (
+                      "Sending..."
+                    ) : (
+                      <>
+                        Send message
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      </>
+                    )}
+                  </Button>
+                  <p className="text-xs text-ink-muted text-center">
+                    Your message is saved securely — I&apos;ll get back to you by email.
+                  </p>
+                </form>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </div>
     </section>

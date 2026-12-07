@@ -1,71 +1,102 @@
 "use client"
 
-import { CheckCircle } from "lucide-react"
-import { useState, useEffect } from "react"
+import { motion } from "framer-motion"
+import { Code2, Server, Wrench, Cloud } from "lucide-react"
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 
-export default function Skills({ isDarkMode }) {
-  const [isVisible, setIsVisible] = useState(false)
+const WEB_APPS = ["Verzo", "Qarz-e-Hasna", "E-Digi-Shop", "Solar Saver"]
 
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
+const SKILL_GROUPS = [
+  {
+    category: "Frontend",
+    icon: Code2,
+    color: "text-react",
+    skills: [
+      { name: "React", used: WEB_APPS },
+      { name: "Tailwind CSS", used: WEB_APPS },
+      { name: "Framer Motion", used: ["Verzo", "Qarz-e-Hasna", "E-Digi-Shop", "This portfolio"] },
+      { name: "Next.js", used: ["This portfolio"] },
+    ],
+  },
+  {
+    category: "Backend & Database",
+    icon: Server,
+    color: "text-node",
+    skills: [
+      { name: "Node.js & Express", used: ["Verzo"] },
+      { name: "MongoDB", used: ["Verzo"] },
+      { name: "Firebase", used: ["E-Digi-Shop"] },
+      { name: "Supabase", used: ["NEXUS-AI (in progress)"] },
+    ],
+  },
+  {
+    category: "Cloud & Data Engineering",
+    icon: Cloud,
+    color: "text-cde",
+    skills: [
+      { name: "Snowflake", used: ["Snowflake SCD", "Pakistan Weather", "Currency Exchange"] },
+      { name: "AWS (S3, Lambda, Glue, Redshift, EC2)", used: ["Glue + Redshift ETL", "Pakistan Weather", "Currency Exchange", "Kafka Stock Market", "IoT Migration"] },
+      { name: "Apache Kafka", used: ["Kafka Stock Market"] },
+      { name: "Apache Airflow", used: ["Weather ETL (Airflow + Docker)"] },
+    ],
+  },
+  {
+    category: "Tools",
+    icon: Wrench,
+    color: "text-amber",
+    skills: [
+      { name: "Git & GitHub", used: ["Every project"] },
+      { name: "Vercel", used: WEB_APPS },
+      { name: "Docker", used: ["Weather ETL (Airflow + Docker)", "Snowflake SCD"] },
+      { name: "Replit", used: ["Property Mesh", "Verzo"] },
+    ],
+  },
+]
 
-  const skills = [
-    { name: "JavaScript", proficiency: 90 },
-    { name: "React.js", proficiency: 85 },
-    { name: "Node.js", proficiency: 80 },
-    { name: "Express.js", proficiency: 75 },
-    { name: "MongoDB", proficiency: 80 },
-    { name: "Next.js", proficiency: 70 },
-    { name: "Tailwind CSS", proficiency: 90 },
-    { name: "HTML5", proficiency: 95 },
-    { name: "CSS3", proficiency: 90 },
-    { name: "Git & GitHub", proficiency: 85 },
-    { name: "RESTful APIs", proficiency: 80 },
-    { name: "Redux", proficiency: 70 },
-  ]
-
+export default function Skills() {
   return (
-    <section id="skills" className="py-20 px-6">
+    <section id="skills" className="py-28 px-6 bg-surface/40">
       <div className="container mx-auto">
-        <h2
-          className={`text-4xl font-bold text-center mb-12 ${
-            isDarkMode ? "text-gray-100" : "text-gray-900"
-          } ${isVisible ? "animate-fade-in" : "opacity-0"}`}
-        >
-          My Skills
-        </h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skills.map((skill, index) => (
-            <div
-              key={index}
-              className={`rounded-lg p-6 shadow-lg transition-all duration-300 hover:scale-[1.02] ${
-                isDarkMode
-                  ? "bg-gray-800/90 backdrop-blur-xl border border-gray-700/50 hover:border-purple-500/50"
-                  : "bg-white/80 backdrop-blur-xl border border-gray-200 hover:border-blue-500"
-              } ${isVisible ? "animate-fade-in" : "opacity-0"}`}
-              style={{ animationDelay: `${index * 0.1}s` }}
+        <div className="mb-16 max-w-2xl">
+          <p className="font-display text-xs text-amber mb-3 section-eyebrow">04 / skills</p>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
+            Skills, and where I used them
+          </h2>
+          <p className="text-ink-muted text-lg leading-relaxed">
+            Every skill is tied to a project you can open above.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {SKILL_GROUPS.map(({ category, icon: Icon, color, skills }, index) => (
+            <motion.div
+              key={category}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
             >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className={`text-xl font-semibold ${isDarkMode ? "text-gray-100" : "text-gray-900"}`}>
-                  {skill.name}
-                </h3>
-                <CheckCircle className={`w-6 h-6 ${isDarkMode ? "text-purple-400" : "text-blue-600"}`} />
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
-                <div
-                  className={`h-2.5 rounded-full ${
-                    isDarkMode
-                      ? "bg-gradient-to-r from-purple-500 to-pink-600"
-                      : "bg-gradient-to-r from-blue-500 to-indigo-600"
-                  } progress-bar`}
-                  style={{ width: `${skill.proficiency}%` }}
-                ></div>
-              </div>
-              <p className={`text-right text-sm mt-2 ${isDarkMode ? "text-gray-400" : "text-gray-600"}`}>
-                {skill.proficiency}% Proficiency
-              </p>
-            </div>
+              <Card className="bg-surface border-line hover:border-amber/30 card-lift h-full">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-surface-2 border border-line flex items-center justify-center">
+                      <Icon className={`w-5 h-5 ${color}`} />
+                    </div>
+                    <CardTitle className="font-display text-ink text-base">{category}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <ul className="space-y-4">
+                    {skills.map(({ name, used }) => (
+                      <li key={name}>
+                        <p className="text-sm text-ink">{name}</p>
+                        <p className="text-xs text-ink-muted mt-0.5">{used.join(" · ")}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>

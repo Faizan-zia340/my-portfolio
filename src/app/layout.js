@@ -1,33 +1,57 @@
-import { Inter } from "next/font/google";
+import { JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const body = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const TITLE = "Muhammad Faizan Zia — Full-Stack & Cloud Data Engineer";
+const DESCRIPTION =
+  "Portfolio of Muhammad Faizan Zia (Karachi, Pakistan): full-stack web apps with React, Node.js and MongoDB, and cloud data pipelines with Snowflake, Kafka, Airflow and AWS.";
 
 export const metadata = {
-  title: "Muhammad Faizan Zia - MERN Stack Developer",
-  description: "Passionate MERN stack developer from Pakistan specializing in modern web applications",
-  keywords: "MERN Stack Developer, React, Node.js, MongoDB, Express.js, Web Developer, Pakistan",
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords:
+    "Full-Stack Developer, MERN Stack, Cloud Data Engineer, Data Engineering, Snowflake, Apache Kafka, Apache Airflow, AWS, React, Node.js, Pakistan, Karachi",
   authors: [{ name: "Muhammad Faizan Zia" }],
   creator: "Muhammad Faizan Zia",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://your-domain.com",
-    title: "Muhammad Faizan Zia - MERN Stack Developer",
-    description: "Passionate MERN stack developer from Pakistan specializing in modern web applications",
+    title: TITLE,
+    description: DESCRIPTION,
     siteName: "Faizan Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Faizan Zia - MERN Stack Developer",
-    description: "Passionate MERN stack developer from Pakistan specializing in modern web applications",
+    title: TITLE,
+    description: DESCRIPTION,
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0A0E14",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className={`${mono.variable} ${body.variable} font-body bg-void text-ink antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }

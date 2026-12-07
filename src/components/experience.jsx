@@ -1,116 +1,218 @@
 "use client"
 
-import { Briefcase, Calendar, MapPin } from "lucide-react"
-import { useState, useEffect } from "react"
+import { useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { Code2, GraduationCap, Award, Check, TrendingUp, Users, Calendar, MapPin, Cloud, Briefcase } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 
-export default function Experience({ isDarkMode }) {
-  const [isVisible, setIsVisible] = useState(false)
+const TIMELINE = [
+  {
+    title: "Full-Stack Developer",
+    tab: "Property Mesh",
+    company: "Property Mesh — Canadian real estate platform",
+    icon: Briefcase,
+    period: "Feb 2026 – Present",
+    location: "Remote",
+    current: true,
+    description:
+      "CMS management, redirects, landing pages and technical SEO for a Canadian real estate platform.",
+    technologies: ["CMS", "301 redirects", "Technical SEO", "Replit"],
+    achievements: [
+      { icon: TrendingUp, text: "Work across 3,500+ landing pages, 320+ projects, 45 cities and 118 developers." },
+      { icon: Check, text: "Add property pages, and find and fix errors as they appear." },
+      { icon: Check, text: "Check pages for duplicates and resolve them." },
+      { icon: Check, text: "Replace sold condo listings with the matching condo building page." },
+      { icon: Check, text: "Redirect pre-construction pages with 301 redirects." },
+      { icon: Check, text: "Optimize condo pages for SEO: H1 headings, meta titles, meta descriptions and blog pages (100+ content pages, 35,000+ content views)." },
+    ],
+  },
+  {
+    title: "Full-Stack Developer",
+    tab: "Personal Projects",
+    company: "Personal Projects",
+    icon: Code2,
+    period: "2024 – Present",
+    location: "Remote",
+    current: false,
+    description:
+      "Building and maintaining web applications end to end, from UI to API to database.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini", "Firebase", "Tailwind CSS"],
+    achievements: [
+      { icon: Award, text: "Verzo — AI content SaaS built with Google Gemini and RAG, generating and exporting marketing content." },
+      { icon: TrendingUp, text: "Qarz-e-Hasna — interest-free loan application platform." },
+      { icon: Users, text: "E-Digi-Shop — Firebase-backed e-commerce site." },
+      { icon: Code2, text: "Solar Saver Dashboard — React energy dashboard with an optimized Vite build." },
+      { icon: GraduationCap, text: "Trained at Saylani: 10-month Web and Mobile App Development program (Batch-11), Jan – Oct 2024." },
+    ],
+  },
+  {
+    title: "BS Computer Science",
+    company: "FUUAST, Karachi",
+    icon: GraduationCap,
+    period: "Nov 2022 – Feb 2027",
+    location: "Karachi, Pakistan",
+    current: false,
+    description:
+      "Building a foundation in software development, data structures and computer science principles.",
+    technologies: ["Data Structures", "Algorithms", "Programming Fundamentals"],
+    achievements: [
+      { icon: Check, text: "Intermediate (Pre-Medical) — Jinnah Govt College, Karachi (2020–2022)." },
+      { icon: Check, text: "Matriculation — Iqra Hufaz Boys Secondary School (2018–2020)." },
+      { icon: Check, text: "Hifz-e-Quran — completed full memorization of the Holy Quran." },
+    ],
+  },
+  {
+    title: "Cloud Data Engineer",
+    company: "Personal CDE Projects",
+    icon: Cloud,
+    period: "2025 – Present",
+    location: "Remote",
+    current: false,
+    description:
+      "Building end-to-end cloud data pipelines — ingestion, orchestration, warehousing and querying.",
+    technologies: ["Snowflake", "Apache Kafka", "Apache Airflow", "AWS Glue", "AWS Redshift", "Python"],
+    achievements: [
+      { icon: Check, text: "Pakistan Weather Pipeline — EventBridge → Lambda → S3 → Snowflake." },
+      { icon: Check, text: "Kafka Stock Market Pipeline — real-time streaming into an S3 data lake, queried with Glue + Athena." },
+      { icon: Check, text: "AWS Glue + Redshift ETL — Step Functions-orchestrated pipeline into Redshift Serverless." },
+      { icon: Check, text: "Snowflake SCD with Streams & Tasks — CDC pipeline using Apache NiFi and Snowpipe." },
+    ],
+  },
+  {
+    title: "Multi Cloud Data Engineering",
+    company: "Saylani IT Training Programme (Batch-3)",
+    icon: Cloud,
+    period: "Aug 2025 – May 2026",
+    current: false,
+    description: "Nine-month Multi Cloud Data Engineering training program, with a certificate issued by Saylani Welfare International Trust.",
+    technologies: [],
+    achievements: [
+      { icon: Check, text: "Completed the full 9-month program (certificate no. SMIT/2025/MCDE/B3/465811)." },
+    ],
+  },
+  {
+    title: "Learning in Public",
+    company: "30 Days of Data Engineering (LinkedIn)",
+    icon: TrendingUp,
+    period: "2025 – Present",
+    location: "Remote",
+    current: false,
+    description:
+      "Public build log documenting an end-to-end pipeline: API → Kinesis Firehose → Lambda → S3 → Snowflake → Snowpark → Streamlit dashboard.",
+    technologies: ["AWS Kinesis", "Snowflake", "Snowpark", "Apache Airflow", "Streamlit"],
+    achievements: [
+      { icon: Check, text: "4,000+ impressions in a single day on the series." },
+      { icon: Check, text: "Consistent posting cadence with daily engagement on data engineering content." },
+    ],
+  },
+]
 
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
-
-  const experiences = [
-    {
-      title: "MERN Stack Developer",
-      company: "Tech Solutions Inc.",
-      duration: "Jan 2023 - Present",
-      location: "Remote",
-      description: [
-        "Developed and maintained full-stack web applications using React, Node.js, Express, and MongoDB.",
-        "Implemented RESTful APIs and integrated third-party services.",
-        "Collaborated with cross-functional teams to define, design, and ship new features.",
-        "Optimized application performance and ensured responsiveness across devices.",
-      ],
-    },
-    {
-      title: "Junior Web Developer",
-      company: "Innovate Digital",
-      duration: "Jul 2021 - Dec 2022",
-      location: "Lahore, Pakistan",
-      description: [
-        "Assisted in the development of front-end components using React and Redux.",
-        "Contributed to database design and management with MongoDB.",
-        "Participated in code reviews and learned best practices in web development.",
-      ],
-    },
-  ]
+export default function Experience() {
+  const [active, setActive] = useState(0)
+  const job = TIMELINE[active]
 
   return (
-    <section id="experience" className="py-20 px-6">
+    <section id="experience" className="py-28 px-6 bg-surface/40">
       <div className="container mx-auto">
-        <h2
-          className={`text-4xl font-bold text-center mb-12 ${
-            isDarkMode ? "text-gray-100" : "text-gray-900"
-          } ${isVisible ? "animate-fade-in" : "opacity-0"}`}
-        >
-          Professional Experience
-        </h2>
-        <div className="relative">
-          {/* Vertical Line */}
-          <div
-            className={`absolute left-1/2 transform -translate-x-1/2 h-1 w-1 ${
-              isDarkMode ? "bg-purple-600/50" : "bg-blue-600/50"
-            } hidden md:block`}
-          ></div>
+        <div className="mb-16 max-w-2xl">
+          <p className="font-display text-xs text-amber mb-3 section-eyebrow">02 / experience</p>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
+            Where the time&apos;s gone
+          </h2>
+          <p className="text-ink-muted text-lg leading-relaxed">
+            Education, certifications, and the projects that taught me the most.
+          </p>
+        </div>
 
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className={`mb-12 flex flex-col md:flex-row items-center ${
-                index % 2 === 0 ? "md:flex-row-reverse" : ""
-              } ${isVisible ? "animate-fade-in" : "opacity-0"}`}
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-              <div className="md:w-1/2 p-4">
-                <div
-                  className={`relative rounded-lg p-6 shadow-lg transition-all duration-300 hover:scale-[1.02] ${
-                    isDarkMode
-                      ? "bg-gray-800/90 backdrop-blur-xl border border-gray-700/50 hover:border-purple-500/50"
-                      : "bg-white/80 backdrop-blur-xl border border-gray-200 hover:border-blue-500"
-                  }`}
-                >
-                  <h3 className={`text-xl font-semibold mb-2 ${isDarkMode ? "text-gray-100" : "text-gray-900"}`}>
-                    {exp.title}
-                  </h3>
-                  <p className={`text-md font-medium ${isDarkMode ? "text-purple-400" : "text-blue-600"} mb-2`}>
-                    {exp.company}
-                  </p>
-                  <div
-                    className={`flex items-center space-x-4 text-sm ${isDarkMode ? "text-gray-400" : "text-gray-600"} mb-4`}
-                  >
-                    <div className="flex items-center space-x-1">
-                      <Calendar className="w-4 h-4" />
-                      <span>{exp.duration}</span>
+        <div className="max-w-4xl mx-auto grid md:grid-cols-[220px_1fr] gap-6">
+          {/* Tab list */}
+          <div role="tablist" aria-label="Experience" className="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
+            {TIMELINE.map((t, i) => (
+              <button
+                key={i}
+                role="tab"
+                aria-selected={active === i}
+                onClick={() => setActive(i)}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg text-left shrink-0 md:shrink transition-colors border ${
+                  active === i
+                    ? "bg-amber/10 border-amber/40 text-ink"
+                    : "bg-surface border-line text-ink-muted hover:text-ink hover:border-amber/20"
+                }`}
+              >
+                <t.icon className={`w-4 h-4 shrink-0 ${active === i ? "text-amber" : ""}`} />
+                <span className="font-display text-xs whitespace-nowrap md:whitespace-normal">{t.tab || t.title}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Active detail panel */}
+          <div className="min-h-[420px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <Card className={`bg-surface border-line ${job.current ? "ring-1 ring-amber/30" : ""}`}>
+                  <CardContent className="p-6">
+                    {job.current && (
+                      <span className="inline-block mb-3 text-xs font-display text-amber bg-amber/10 px-2 py-1 rounded">
+                        current
+                      </span>
+                    )}
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="w-10 h-10 rounded-lg bg-surface-2 border border-line flex items-center justify-center shrink-0">
+                        <job.icon className="w-5 h-5 text-amber" />
+                      </div>
+                      <div>
+                        <h3 className="font-display font-semibold text-ink">{job.title}</h3>
+                        <p className="text-sm text-react">{job.company}</p>
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-1">
-                      <MapPin className="w-4 h-4" />
-                      <span>{exp.location}</span>
+
+                    <div className="flex flex-wrap gap-3 text-xs text-ink-muted mb-4">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5" /> {job.period}
+                      </span>
+                      {job.location && (
+                        <span className="flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5" /> {job.location}
+                        </span>
+                      )}
                     </div>
-                  </div>
-                  <ul className={`list-disc pl-5 space-y-2 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}>
-                    {exp.description.map((desc, i) => (
-                      <li key={i}>{desc}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="md:w-1/2 p-4 flex justify-center md:justify-start">
-                <div
-                  className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg ${
-                    isDarkMode
-                      ? "bg-gradient-to-r from-purple-600 to-pink-600"
-                      : "bg-gradient-to-r from-blue-600 to-indigo-600"
-                  }`}
-                >
-                  <Briefcase className="w-6 h-6 text-white" />
-                </div>
-              </div>
-            </div>
-          ))}
+
+                    <p className="text-sm text-ink-muted leading-relaxed mb-4">{job.description}</p>
+
+                    <div className="space-y-2 mb-4">
+                      {job.achievements.map(({ icon: Icon, text }, i) => (
+                        <div key={i} className="flex items-start gap-2.5 text-sm text-ink-muted">
+                          <Icon className="w-4 h-4 text-amber mt-0.5 shrink-0" />
+                          <span>{text}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {job.technologies.map((tech) => (
+                        <Badge
+                          key={tech}
+                          variant="secondary"
+                          className="bg-surface-2 text-ink-muted border border-line font-display text-[11px] font-normal"
+                        >
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
   )
 }
-

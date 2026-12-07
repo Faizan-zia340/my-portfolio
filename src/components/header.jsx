@@ -1,0 +1,140 @@
+"use client"
+
+import { useState, useEffect, useRef } from "react"
+import { Download, Menu, X, ChevronRight, TerminalSquare } from "lucide-react"
+import { Button } from "@/components/ui/button"
+
+const NAV_ITEMS = [
+  { id: "home", label: "home" },
+  { id: "about", label: "about" },
+  { id: "experience", label: "experience" },
+  { id: "projects", label: "projects" },
+  { id: "skills", label: "skills" },
+  { id: "certifications", label: "certs" },
+  { id: "contact", label: "contact" },
+]
+
+export default function Header() {
+  const [activeSection, setActiveSection] = useState("home")
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true)
+  const [scrolled, setScrolled] = useState(false)
+  const lastScrollY = useRef(0)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      if (currentScrollY > lastScrollY.current + 10 && currentScrollY > 120) {
+        setIsHeaderVisible(false)
+      } else if (currentScrollY < lastScrollY.current - 10) {
+        setIsHeaderVisible(true)
+      }
+      lastScrollY.current = currentScrollY
+      setScrolled(currentScrollY > 20)
+
+      const scrollPosition = currentScrollY + 120
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id)
+        if (el && scrollPosition >= el.offsetTop && scrollPosition < el.offsetTop + el.offsetHeight) {
+          setActiveSection(item.id)
+          break
+        }
+      }
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+    setIsMenuOpen(false)
+  }
+
+  return (
+    <header
+      className={`fixed top-0 z-50 w-full border-b border-line transition-all duration-300 ${
+        scrolled ? "bg-void/90 backdrop-blur-xl" : "bg-transparent"
+      } ${isHeaderVisible ? "translate-y-0" : "-translate-y-full"}`}
+    >
+      <div className="container mx-auto px-6 py-4">
+        <nav className="flex items-center justify-between">
+          <button
+            onClick={() => scrollToSection("home")}
+            className="flex items-center gap-3 group"
+            aria-label="Go to home"
+          >
+            <span className="w-9 h-9 rounded-lg bg-surface-2 border border-line flex items-center justify-center group-hover:border-amber/60 transition-colors">
+              <TerminalSquare className="w-4.5 h-4.5 text-amber" />
+            </span>
+            <span className="font-display text-sm text-ink">
+              faizan<span className="text-amber">.</span>dev
+            </span>
+          </button>
+
+          <div className="hidden lg:flex items-center gap-1 font-display text-xs">
+            {NAV_ITEMS.map(({ id, label }) => (
+              <button
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className={`px-3 py-2 rounded-md transition-colors ${
+                  activeSection === id
+                    ? "text-amber bg-amber/10"
+                    : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                {activeSection === id ? "//" : "  "}{label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Button
+              asChild
+              size="sm"
+              className="hidden md:inline-flex bg-amber text-void font-display font-semibold hover:bg-amber/90"
+            >
+              <a href="/images/Faizan-Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <Download className="w-4 h-4 mr-2" />
+                resume
+              </a>
+            </Button>
+            <button
+              onClick={() => setIsMenuOpen((v) => !v)}
+              className="lg:hidden text-ink-muted hover:text-ink p-2"
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </nav>
+
+        {isMenuOpen && (
+          <div className="lg:hidden mt-4 p-4 rounded-lg bg-surface border border-line font-display text-sm">
+            <div className="flex flex-col">
+              {NAV_ITEMS.map(({ id, label }) => (
+                <button
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className={`text-left py-2.5 px-2 rounded-md flex items-center justify-between ${
+                    activeSection === id ? "text-amber" : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {label}
+                  {activeSection === id && <ChevronRight className="w-4 h-4" />}
+                </button>
+              ))}
+              <a
+                href="/images/Faizan-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 flex items-center justify-center gap-2 bg-amber text-void py-2.5 rounded-md font-semibold"
+              >
+                <Download className="w-4 h-4" /> resume
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+  )
+}
