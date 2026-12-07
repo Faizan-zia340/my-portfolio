@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { Download, Menu, X, ChevronRight, TerminalSquare } from "lucide-react"
+import { Download, Menu, X, ChevronRight, ChevronDown, TerminalSquare } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const NAV_ITEMS = [
@@ -17,6 +17,7 @@ const NAV_ITEMS = [
 export default function Header() {
   const [activeSection, setActiveSection] = useState("home")
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [resumeOpen, setResumeOpen] = useState(false)
   const [isHeaderVisible, setIsHeaderVisible] = useState(true)
   const [scrolled, setScrolled] = useState(false)
   const lastScrollY = useRef(0)
@@ -88,16 +89,46 @@ export default function Header() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Button
-              asChild
-              size="sm"
-              className="hidden md:inline-flex bg-amber text-void font-display font-semibold hover:bg-amber/90"
-            >
-              <a href="/images/Faizan-Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <div className="relative hidden md:block">
+              <Button
+                size="sm"
+                onClick={() => setResumeOpen((v) => !v)}
+                className="bg-amber text-void font-display font-semibold hover:bg-amber/90"
+              >
                 <Download className="w-4 h-4 mr-2" />
                 resume
-              </a>
-            </Button>
+                <ChevronDown className="w-3.5 h-3.5 ml-1" />
+              </Button>
+              {resumeOpen && (
+                <>
+                  <button
+                    aria-label="Close resume menu"
+                    onClick={() => setResumeOpen(false)}
+                    className="fixed inset-0 cursor-default"
+                  />
+                  <div className="absolute right-0 mt-2 w-52 rounded-lg bg-surface border border-line shadow-xl overflow-hidden font-display text-xs z-50">
+                    <a
+                      href="/resumes/muhammad-faizan-resume-mern.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setResumeOpen(false)}
+                      className="block px-4 py-3 text-ink hover:bg-amber/10 hover:text-amber"
+                    >
+                      MERN resume
+                    </a>
+                    <a
+                      href="/resumes/muhammad-faizan-resume-cloud-data.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setResumeOpen(false)}
+                      className="block px-4 py-3 text-ink hover:bg-amber/10 hover:text-amber"
+                    >
+                      Cloud Data resume
+                    </a>
+                  </div>
+                </>
+              )}
+            </div>
             <button
               onClick={() => setIsMenuOpen((v) => !v)}
               className="lg:hidden text-ink-muted hover:text-ink p-2"
@@ -124,12 +155,20 @@ export default function Header() {
                 </button>
               ))}
               <a
-                href="/images/Faizan-Resume.pdf"
+                href="/resumes/muhammad-faizan-resume-mern.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 flex items-center justify-center gap-2 bg-amber text-void py-2.5 rounded-md font-semibold"
               >
-                <Download className="w-4 h-4" /> resume
+                <Download className="w-4 h-4" /> MERN resume
+              </a>
+              <a
+                href="/resumes/muhammad-faizan-resume-cloud-data.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 flex items-center justify-center gap-2 bg-surface-2 border border-line text-ink py-2.5 rounded-md font-semibold"
+              >
+                <Download className="w-4 h-4" /> Cloud Data resume
               </a>
             </div>
           </div>

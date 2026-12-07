@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Code2, GraduationCap, Award, Check, TrendingUp, Users, Calendar, MapPin, Cloud, Briefcase } from "lucide-react"
+import { Code2, GraduationCap, Award, Check, TrendingUp, Users, Calendar, MapPin, Cloud, Briefcase, Link } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 
@@ -72,6 +72,23 @@ const TIMELINE = [
     technologies: [],
     achievements: [
       { icon: Check, text: "Completed the full 9-month program (certificate no. SMIT/2025/MCDE/B3/465811)." },
+    ],
+  },
+  {
+    title: "Blockchain & Solidity",
+    company: "Saylani Mass IT Training Programme (SMIT)",
+    icon: Link,
+    period: "2026 – Present",
+    location: "Karachi, Pakistan",
+    current: false,
+    description:
+      "Learning blockchain development — Solidity, smart contracts and token standards, building and deploying on the Sepolia testnet.",
+    technologies: ["Solidity", "OpenZeppelin", "ERC20", "ERC721", "Ethers.js", "Foundry", "Sepolia"],
+    achievements: [
+      { icon: Check, text: "Faizy Token (FAIZY) — ERC20 token built with OpenZeppelin, deployed on Sepolia." },
+      { icon: Check, text: "LearnERC721 + TokenToNFT (Kirdar) — swap 5 FAIZY for 1 NFT." },
+      { icon: Check, text: "Chainlink VRF Lottery — 4 raffle contracts on Sepolia (VRF v2.5)." },
+      { icon: Check, text: "EIP-191 / EIP-712 signing — currently learning." },
     ],
   },
   {

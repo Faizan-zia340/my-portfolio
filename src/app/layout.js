@@ -15,17 +15,17 @@ const body = Manrope({
   display: "swap",
 });
 
-const TITLE = "Muhammad Faizan Zia — Full-Stack & Cloud Data Engineer";
+const TITLE = "Muhammad Faizan — Full-Stack & Cloud Data Engineer";
 const DESCRIPTION =
-  "Portfolio of Muhammad Faizan Zia (Karachi, Pakistan): full-stack web apps with React, Node.js and MongoDB, and cloud data pipelines with Snowflake, Kafka, Airflow and AWS.";
+  "Portfolio of Muhammad Faizan (Karachi, Pakistan): full-stack web apps with React, Node.js and MongoDB, and cloud data pipelines with Snowflake, Kafka, Airflow and AWS.";
 
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords:
     "Full-Stack Developer, MERN Stack, Cloud Data Engineer, Data Engineering, Snowflake, Apache Kafka, Apache Airflow, AWS, React, Node.js, Pakistan, Karachi",
-  authors: [{ name: "Muhammad Faizan Zia" }],
-  creator: "Muhammad Faizan Zia",
+  authors: [{ name: "Muhammad Faizan" }],
+  creator: "Muhammad Faizan",
   openGraph: {
     type: "website",
     locale: "en_US",

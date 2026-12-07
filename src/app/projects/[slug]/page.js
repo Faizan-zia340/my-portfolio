@@ -14,7 +14,7 @@ export function generateMetadata({ params }) {
   const c = getCaseStudy(params.slug)
   if (!c) return {}
   return {
-    title: `${c.title}: case study | Muhammad Faizan Zia`,
+    title: `${c.title}: case study | Muhammad Faizan`,
     description: c.tagline,
   }
 }

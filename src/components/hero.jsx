@@ -105,7 +105,7 @@ export default function Hero() {
 
           <h1 className="font-display font-bold text-center leading-[1.05] my-6 text-balance">
             <span className="block text-4xl sm:text-5xl lg:text-6xl text-ink">MUHAMMAD</span>
-            <span className="block text-4xl sm:text-5xl lg:text-6xl text-ink">FAIZAN ZIA</span>
+            <span className="block text-4xl sm:text-5xl lg:text-6xl text-ink">FAIZAN</span>
           </h1>
 
           <div className="hidden md:flex items-center gap-6">

@@ -20,7 +20,7 @@ export default function Footer() {
                 <TerminalSquare className="w-4.5 h-4.5 text-amber" />
               </span>
               <div>
-                <h3 className="font-display font-bold text-ink text-lg">Muhammad Faizan Zia</h3>
+                <h3 className="font-display font-bold text-ink text-lg">Muhammad Faizan</h3>
                 <p className="text-xs text-ink-muted">Full-Stack &amp; Cloud Data Engineer</p>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-line mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
-          <p>&copy; {new Date().getFullYear()} Muhammad Faizan Zia. Built with Next.js & Tailwind CSS.</p>
+          <p>&copy; {new Date().getFullYear()} Muhammad Faizan. Built with Next.js & Tailwind CSS.</p>
         </div>
       </div>
     </footer>

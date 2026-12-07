@@ -20,7 +20,7 @@ export default function IntroCard() {
               <div className="relative w-full sm:w-48 h-56 sm:h-auto shrink-0">
                 <Image
                   src="/images/profile.jpg"
-                  alt="Muhammad Faizan Zia"
+                  alt="Muhammad Faizan"
                   fill
                   sizes="(max-width: 640px) 100vw, 192px"
                   className="object-cover object-top"
