@@ -20,7 +20,7 @@ const PROJECTS = [
     title: "Penlix",
     caseStudy: "verzo",
     description: "AI content SaaS for generating, refining, organizing and exporting marketing content.",
-    image: "/images/penlix.svg",
+    image: "/images/penlix.png",
     technologies: ["React.js", "Express.js", "MongoDB", "Google Gemini", "RAG"],
     github: "https://github.com/Faizan-zia340/Verzo",
     live: "https://verzo-ecru.vercel.app/",
@@ -271,18 +271,20 @@ function TiltCard({ project, index, onOpen }) {
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.35, delay: (index % 3) * 0.06 }}
       style={{ perspective: 1000 }}
+      className="h-full"
     >
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={resetTilt}
+        className="h-full"
         style={{
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           transition: "transform 0.15s ease-out",
         }}
       >
         <Card className="group bg-surface border-line hover:border-amber/40 glow-hover overflow-hidden h-full">
-          <CardContent className="p-6">
+          <CardContent className="p-6 flex flex-col h-full">
             <button
               onClick={() => onOpen(project)}
               className="relative rounded-lg overflow-hidden mb-4 border border-line w-full block cursor-pointer"
@@ -300,15 +302,16 @@ function TiltCard({ project, index, onOpen }) {
                   />
                 </div>
               ) : showImage ? (
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={400}
-                  height={300}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="w-full h-auto group-hover:scale-105 transition-transform duration-500"
-                  onError={() => setImgFailed(true)}
-                />
+                <div className="relative w-full aspect-[4/3] bg-surface-2">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                    onError={() => setImgFailed(true)}
+                  />
+                </div>
               ) : (
                 <div className="w-full aspect-[4/3] flex items-center justify-center bg-surface-2">
                   {(() => {
@@ -355,7 +358,7 @@ function TiltCard({ project, index, onOpen }) {
                 </Badge>
               ))}
             </div>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3 mt-auto">
               <Button asChild variant="outline" size="sm" className="border-line text-ink-muted hover:text-ink hover:bg-surface-2 flex-1 group/btn">
                 <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
                   <Github className="w-4 h-4 mr-2" />

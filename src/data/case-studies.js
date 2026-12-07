@@ -7,7 +7,7 @@ export const CASE_STUDIES = [
     status: "Live demo on Vercel.",
     github: "https://github.com/Faizan-zia340/Verzo",
     live: "https://verzo-ecru.vercel.app/",
-    image: "/images/penlix.svg",
+    image: "/images/penlix.png",
     imageAlt: "Penlix landing page",
     stack: ["React", "Vite", "Tailwind CSS", "Express", "Socket.io", "MongoDB Atlas", "Google Gemini", "JWT"],
     sections: [

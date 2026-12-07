@@ -43,7 +43,7 @@ export default function ProjectModal({ project, onClose }) {
             drag to rotate · scroll to zoom
           </div>
 
-          <div className="w-full aspect-video rounded-lg border border-line bg-void grid-backdrop overflow-hidden">
+          <div className="w-full aspect-video rounded-lg border border-line bg-surface-2 grid-backdrop-full overflow-hidden">
             <FlowDiagram3D nodes={project.architecture.nodes} edges={project.architecture.edges} className="w-full h-full" />
           </div>
 

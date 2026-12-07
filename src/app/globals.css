@@ -79,6 +79,16 @@
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
 }
 
+/* Same grid, but visible across the whole box — for the 3D diagram modal,
+   where the top-only fade left the bottom a dead black slab. */
+.grid-backdrop-full {
+  background-image:
+    linear-gradient(hsl(var(--line) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--line) / 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 95% 95% at 50% 50%, black 70%, transparent 100%);
+}
+
 /* Subtle depth so the page doesn't read as flat solid black — very low
    opacity radial glows, alternated per section so scrolling reveals
    gentle shifts in tone rather than one dead-flat slab of color. */

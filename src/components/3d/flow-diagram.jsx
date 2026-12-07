@@ -31,10 +31,13 @@ function FlowNode({ label, color, position }) {
             fontFamily: "var(--font-mono), monospace",
             fontSize: "12px",
             fontWeight: 600,
-            color: "#0A0E14",
+            color: "#E8ECF1",
+            background: "rgba(10, 14, 20, 0.88)",
+            border: "1px solid rgba(232, 236, 241, 0.15)",
+            borderRadius: "4px",
             whiteSpace: "nowrap",
             textAlign: "center",
-            padding: "0 4px",
+            padding: "2px 7px",
           }}
         >
           {label}
