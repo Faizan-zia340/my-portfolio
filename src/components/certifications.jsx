@@ -18,6 +18,14 @@ const CDE_CERT = {
   credentialId: "SMIT/2025/MCDE/B3/465811",
 }
 
+const GOOGLE_AI_CERT = {
+  slug: "google-ai-professional",
+  title: "Google AI Professional Certificate",
+  issuer: "Google, via Coursera",
+  period: "Completed Nov 2026",
+  credentialId: "UJLW17A8JJUD",
+}
+
 const SNOWFLAKE_BADGES = [
   {
     title: "Data Warehouse",
@@ -187,27 +195,26 @@ export default function Certifications() {
           <p className="font-display text-xs text-amber mb-3 section-eyebrow">05 / certifications</p>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">Certifications</h2>
           <p className="text-ink-muted text-lg leading-relaxed">
-            A nine-month cloud data engineering program, Snowflake hands-on badges, and the web and
-            programming courses before them.
+            A nine-month cloud data engineering program, a Google AI professional certificate,
+            Snowflake hands-on badges, and the web and programming courses before them.
           </p>
         </div>
 
-        <h3 className="font-display text-sm text-ink-muted mb-5">Cloud data engineering</h3>
-        <div className="max-w-4xl mb-14">
+        <h3 className="font-display text-sm text-ink-muted mb-5">Certificates</h3>
+        <div className="max-w-4xl mb-6">
           <DetailCard cert={CDE_CERT} index={0} featured />
         </div>
-
-        <h3 className="font-display text-sm text-ink-muted mb-5">Snowflake Hands-On Essentials</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 mb-14">
-          {SNOWFLAKE_BADGES.map((cert, index) => (
-            <BadgeCard key={cert.title} cert={cert} index={index} />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+          <DetailCard cert={GOOGLE_AI_CERT} index={1} />
+          {WEB_CERTS.map((cert, index) => (
+            <DetailCard key={cert.slug} cert={cert} index={index + 2} />
           ))}
         </div>
 
-        <h3 className="font-display text-sm text-ink-muted mb-5">Web and programming</h3>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {WEB_CERTS.map((cert, index) => (
-            <DetailCard key={cert.slug} cert={cert} index={index} />
+        <h3 className="font-display text-sm text-ink-muted mb-5">Snowflake Hands-On Essentials</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+          {SNOWFLAKE_BADGES.map((cert, index) => (
+            <BadgeCard key={cert.title} cert={cert} index={index} />
           ))}
         </div>
       </div>

@@ -63,23 +63,6 @@ const TIMELINE = [
     ],
   },
   {
-    title: "Data Engineer",
-    company: "Personal CDE Projects",
-    icon: Cloud,
-    period: "2025 – Present",
-    location: "Remote",
-    current: false,
-    description:
-      "Building end-to-end cloud data pipelines — ingestion, orchestration, warehousing and querying.",
-    technologies: ["Snowflake", "Apache Kafka", "Apache Airflow", "AWS Glue", "AWS Redshift", "Python"],
-    achievements: [
-      { icon: Check, text: "Pakistan Weather Pipeline — EventBridge → Lambda → S3 → Snowflake." },
-      { icon: Check, text: "Kafka Stock Market Pipeline — real-time streaming into an S3 data lake, queried with Glue + Athena." },
-      { icon: Check, text: "AWS Glue + Redshift ETL — Step Functions-orchestrated pipeline into Redshift Serverless." },
-      { icon: Check, text: "Snowflake SCD with Streams & Tasks — CDC pipeline using Apache NiFi and Snowpipe." },
-    ],
-  },
-  {
     title: "Multi Cloud Data Engineering",
     company: "Saylani IT Training Programme (Batch-3)",
     icon: Cloud,
