@@ -2,13 +2,13 @@
 export const CASE_STUDIES = [
   {
     slug: "verzo",
-    title: "Verzo",
+    title: "Penlix",
     tagline: "AI content SaaS that writes blog posts, social posts and cold emails in 23 languages.",
     status: "Live demo on Vercel.",
     github: "https://github.com/Faizan-zia340/Verzo",
     live: "https://verzo-ecru.vercel.app/",
-    image: "/images/verzo.png",
-    imageAlt: "Verzo landing page",
+    image: "/images/penlix.svg",
+    imageAlt: "Penlix landing page",
     stack: ["React", "Vite", "Tailwind CSS", "Express", "Socket.io", "MongoDB Atlas", "Google Gemini", "JWT"],
     sections: [
       {

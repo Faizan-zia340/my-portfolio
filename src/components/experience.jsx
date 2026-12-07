@@ -39,7 +39,7 @@ const TIMELINE = [
       "Building and maintaining web applications end to end, from UI to API to database.",
     technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini", "Firebase", "Tailwind CSS"],
     achievements: [
-      { icon: Award, text: "Verzo — AI content SaaS built with Google Gemini and RAG, generating and exporting marketing content." },
+      { icon: Award, text: "Penlix — AI content SaaS built with Google Gemini and RAG, generating and exporting marketing content." },
       { icon: TrendingUp, text: "Qarz-e-Hasna — interest-free loan application platform." },
       { icon: Users, text: "E-Digi-Shop — Firebase-backed e-commerce site." },
       { icon: Code2, text: "Solar Saver Dashboard — React energy dashboard with an optimized Vite build." },
@@ -80,12 +80,12 @@ const TIMELINE = [
     ],
   },
   {
-    title: "Multi Cloud Data Engineering",
+    title: "Multi Data Engineering",
     company: "Saylani IT Training Programme (Batch-3)",
     icon: Cloud,
     period: "Aug 2025 – May 2026",
     current: false,
-    description: "Nine-month Multi Cloud Data Engineering training program, with a certificate issued by Saylani Welfare International Trust.",
+    description: "Nine-month Multi Data Engineering training program, with a certificate issued by Saylani Welfare International Trust.",
     technologies: [],
     achievements: [
       { icon: Check, text: "Completed the full 9-month program (certificate no. SMIT/2025/MCDE/B3/465811)." },

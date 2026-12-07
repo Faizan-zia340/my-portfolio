@@ -17,10 +17,10 @@ const PROJECTS = [
   // ---------- Web Dev ----------
   {
     category: "webdev",
-    title: "Verzo",
+    title: "Penlix",
     caseStudy: "verzo",
     description: "AI content SaaS for generating, refining, organizing and exporting marketing content.",
-    image: "/images/verzo.png",
+    image: "/images/penlix.svg",
     technologies: ["React.js", "Express.js", "MongoDB", "Google Gemini", "RAG"],
     github: "https://github.com/Faizan-zia340/Verzo",
     live: "https://verzo-ecru.vercel.app/",
