@@ -15,7 +15,7 @@ const CONTACT_LINKS = [
 
 const SOCIALS = [
   { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/faizan-zia-289541255/", label: "LinkedIn" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/muhammad-faizan-289541255/", label: "LinkedIn" },
   { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
 ]
 
