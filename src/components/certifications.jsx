@@ -121,7 +121,7 @@ function BadgeCard({ cert, index }) {
   )
 }
 
-function DetailCard({ cert, index, featured = false }) {
+function DetailCard({ cert, index }) {
   const href = fileFor(cert.slug)
   const thumb = (
     <div className="relative w-full aspect-[3/2] bg-surface-2 overflow-hidden">
@@ -129,7 +129,7 @@ function DetailCard({ cert, index, featured = false }) {
         src={`/images/certifications/${cert.slug}.jpg`}
         alt={`${cert.title} certificate`}
         fill
-        sizes={featured ? "(max-width: 768px) 100vw, 340px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
         className="object-cover group-hover:scale-105 transition-transform duration-500"
       />
     </div>
@@ -142,12 +142,8 @@ function DetailCard({ cert, index, featured = false }) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
     >
-      <Card
-        className={`group bg-surface border-line hover:border-amber/40 card-lift h-full overflow-hidden ${
-          featured ? "ring-1 ring-amber/30" : ""
-        }`}
-      >
-        <CardContent className={`p-0 h-full ${featured ? "md:grid md:grid-cols-[340px_1fr]" : ""}`}>
+      <Card className="group bg-surface border-line hover:border-amber/40 card-lift h-full overflow-hidden">
+        <CardContent className="p-0 h-full">
           {href ? (
             <a
               href={href}
@@ -201,10 +197,8 @@ export default function Certifications() {
         </div>
 
         <h3 className="font-display text-sm text-ink-muted mb-5">Certificates</h3>
-        <div className="max-w-4xl mb-6">
-          <DetailCard cert={CDE_CERT} index={0} featured />
-        </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+          <DetailCard cert={CDE_CERT} index={0} />
           <DetailCard cert={GOOGLE_AI_CERT} index={1} />
           {WEB_CERTS.map((cert, index) => (
             <DetailCard key={cert.slug} cert={cert} index={index + 2} />
