@@ -22,8 +22,8 @@ const PROJECTS = [
     description: "AI content SaaS for generating, refining, organizing and exporting marketing content.",
     image: "/images/penlix.png",
     technologies: ["React.js", "Express.js", "MongoDB", "Google Gemini", "RAG"],
-    github: "https://github.com/Faizan-zia340/Verzo",
-    live: "https://verzo-ecru.vercel.app/",
+    github: "https://github.com/Faizan-zia340/Penlix",
+    live: "https://penlix-ecru.vercel.app/",
     featured: true,
     architecture: {
       nodes: [
