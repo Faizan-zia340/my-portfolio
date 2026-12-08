@@ -32,11 +32,20 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     siteName: "Faizan Portfolio",
+    images: [
+      {
+        url: "https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.jpg",
+        width: 1200,
+        height: 627,
+        alt: "Muhammad Faizan — Full-Stack & Cloud Data Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: ["https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.jpg"],
   },
 };
 
