@@ -34,7 +34,7 @@ export const metadata = {
     siteName: "Faizan Portfolio",
     images: [
       {
-        url: "https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.jpg",
+        url: "https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.png",
         width: 1200,
         height: 627,
         alt: "Muhammad Faizan — Full-Stack & Cloud Data Engineer",
@@ -45,7 +45,7 @@ export const metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.jpg"],
+    images: ["https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.png"],
   },
 };
 
