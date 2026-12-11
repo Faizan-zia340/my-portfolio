@@ -4,6 +4,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/resumes/",
     },
     sitemap: `${base}/sitemap.xml`,
   }
