@@ -16,6 +16,7 @@ export function generateMetadata({ params }) {
   return {
     title: `${c.title}: case study | Muhammad Faizan`,
     description: c.tagline,
+    alternates: { canonical: `/projects/${c.slug}` },
   }
 }
 

@@ -15,29 +15,72 @@ const body = Manrope({
   display: "swap",
 });
 
-const TITLE = "Muhammad Faizan — Full-Stack & Cloud Data Engineer";
+const SITE = "https://my-portfolio-six-gamma-83.vercel.app";
+const TITLE = "Muhammad Faizan | Cloud Data Engineer and MERN Developer in Karachi";
 const DESCRIPTION =
-  "Portfolio of Muhammad Faizan (Karachi, Pakistan): full-stack web apps with React, Node.js and MongoDB, and cloud data pipelines with Snowflake, Kafka, Airflow and AWS.";
+  "Muhammad Faizan is a cloud data engineer and MERN developer in Karachi, Pakistan, open to opportunities. Pipelines with AWS, Snowflake and Kafka. Apps with React and Node.js.";
+
+const PERSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Muhammad Faizan",
+  url: SITE,
+  image: `${SITE}/images/og-banner.png`,
+  jobTitle: "Cloud Data Engineer and MERN Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Karachi",
+    addressCountry: "PK",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Federal Urdu University of Arts, Science and Technology",
+  },
+  knowsAbout: [
+    "Data Engineering",
+    "AWS",
+    "Snowflake",
+    "Apache Kafka",
+    "Apache Airflow",
+    "MERN Stack",
+    "React",
+    "Node.js",
+    "MongoDB",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/muhammad-faizan-289541255/",
+    "https://github.com/Faizan-zia340",
+    "https://x.com/FaizanZia15984",
+  ],
+};
 
 export const metadata = {
+  metadataBase: new URL(SITE),
   title: TITLE,
   description: DESCRIPTION,
   keywords:
-    "Full-Stack Developer, MERN Stack, Cloud Data Engineer, Data Engineering, Snowflake, Apache Kafka, Apache Airflow, AWS, React, Node.js, Pakistan, Karachi",
-  authors: [{ name: "Muhammad Faizan" }],
+    "Muhammad Faizan, Cloud Data Engineer Karachi, Data Engineer Pakistan, MERN Developer Karachi, AWS, Snowflake, Apache Kafka, Apache Airflow, React, Node.js, MongoDB",
+  authors: [{ name: "Muhammad Faizan", url: SITE }],
   creator: "Muhammad Faizan",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "en_US",
+    url: SITE,
     title: TITLE,
     description: DESCRIPTION,
-    siteName: "Faizan Portfolio",
+    siteName: "Muhammad Faizan",
     images: [
       {
-        url: "https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.png",
+        url: `${SITE}/images/og-banner.png`,
         width: 1200,
         height: 627,
-        alt: "Muhammad Faizan — Full-Stack & Cloud Data Engineer",
+        alt: "Muhammad Faizan, Cloud Data Engineer and MERN Developer in Karachi",
       },
     ],
   },
@@ -45,7 +88,7 @@ export const metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["https://my-portfolio-six-gamma-83.vercel.app/images/og-banner.png"],
+    images: [`${SITE}/images/og-banner.png`],
   },
 };
 
@@ -59,6 +102,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`${mono.variable} ${body.variable} font-body bg-void text-ink antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
+        />
         {children}
       </body>
     </html>
