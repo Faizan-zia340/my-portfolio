@@ -48,7 +48,7 @@ const PERSON_LD = {
     "MongoDB",
   ],
   sameAs: [
-    "https://www.linkedin.com/in/muhammad-faizan-289541255/",
+    "https://www.linkedin.com/in/muhammadfaizan-zia/",
     "https://github.com/Faizan-zia340",
     "https://x.com/FaizanZia15984",
   ],
