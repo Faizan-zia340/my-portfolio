@@ -302,13 +302,13 @@ function TiltCard({ project, index, onOpen }) {
                   />
                 </div>
               ) : showImage ? (
-                <div className="relative w-full aspect-[4/3] bg-surface-2">
+                <div className="relative w-full aspect-video bg-surface-2">
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     onError={() => setImgFailed(true)}
                   />
                 </div>
