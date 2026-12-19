@@ -44,7 +44,7 @@ export default function About() {
               <div className="p-4 rounded-lg border border-line bg-surface/60 hover:border-amber/50 transition-colors">
                 <h3 className="font-display font-semibold text-ink text-sm mb-1">Education</h3>
                 <p className="text-ink-muted text-sm">BS Computer Science</p>
-                <p className="text-xs text-ink-muted">FUUAST, Karachi · Nov 2022 – Feb 2027</p>
+                <p className="text-xs text-ink-muted">FUUAST, Karachi · Feb 2023 – Feb 2027</p>
               </div>
               <div className="p-4 rounded-lg border border-line bg-surface/60 hover:border-amber/50 transition-colors">
                 <h3 className="font-display font-semibold text-ink text-sm mb-1">Focus</h3>

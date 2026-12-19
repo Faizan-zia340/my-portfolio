@@ -50,7 +50,7 @@ const TIMELINE = [
     title: "BS Computer Science",
     company: "FUUAST, Karachi",
     icon: GraduationCap,
-    period: "Nov 2022 – Feb 2027",
+    period: "Feb 2023 – Feb 2027",
     location: "Karachi, Pakistan",
     current: false,
     description:
