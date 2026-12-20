@@ -51,6 +51,7 @@ const PERSON_LD = {
     "https://www.linkedin.com/in/muhammadfaizan-zia/",
     "https://github.com/Faizan-zia340",
     "https://x.com/FaizanZia15984",
+    "https://www.fiverr.com/faizy_sheikh340",
   ],
 };
 

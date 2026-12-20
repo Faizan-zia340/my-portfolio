@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
-import { Github, Linkedin, Mail, ArrowRight, ArrowUpRight, MapPin, Globe, Cloud } from "lucide-react"
+import { Github, Linkedin, Mail, Briefcase, ArrowRight, ArrowUpRight, MapPin, Globe, Cloud } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const StackNetwork = dynamic(() => import("@/components/3d/stack-network"), {
@@ -204,6 +204,7 @@ export default function Hero() {
           {[
             { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
             { icon: Linkedin, href: "https://www.linkedin.com/in/muhammadfaizan-zia/", label: "LinkedIn" },
+            { icon: Briefcase, href: "https://www.fiverr.com/faizy_sheikh340", label: "Fiverr" },
             { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
           ].map(({ icon: Icon, href, label }) => (
             <a

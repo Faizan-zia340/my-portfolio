@@ -1,6 +1,6 @@
 "use client"
 
-import { Github, Linkedin, Mail, ChevronRight, TerminalSquare } from "lucide-react"
+import { Github, Linkedin, Mail, Briefcase, ChevronRight, TerminalSquare } from "lucide-react"
 
 const QUICK_LINKS = ["about", "experience", "projects", "skills", "certifications", "contact"]
 const SERVICES = ["Full-stack web apps", "Cloud data pipelines", "ETL & data warehousing", "AI-powered SaaS"]
@@ -32,7 +32,8 @@ export default function Footer() {
               {[
                 { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
                 { icon: Linkedin, href: "https://www.linkedin.com/in/muhammadfaizan-zia/", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
+                { icon: Briefcase, href: "https://www.fiverr.com/faizy_sheikh340", label: "Fiverr" },
+            { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
               ].map(({ icon: Icon, href, label }, i) => (
                 <a
                   key={i}

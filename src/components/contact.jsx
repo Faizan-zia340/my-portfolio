@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Mail, Phone, MapPin, Github, Linkedin, ArrowRight, Check } from "lucide-react"
+import { Mail, Phone, MapPin, Github, Linkedin, Briefcase, ArrowRight, Check } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
@@ -16,6 +16,7 @@ const CONTACT_LINKS = [
 const SOCIALS = [
   { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/muhammadfaizan-zia/", label: "LinkedIn" },
+  { icon: Briefcase, href: "https://www.fiverr.com/faizy_sheikh340", label: "Fiverr" },
   { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
 ]
 
