@@ -21,6 +21,28 @@ export default function Header() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true)
   const [scrolled, setScrolled] = useState(false)
   const lastScrollY = useRef(0)
+  const resumeRef = useRef(null)
+
+  useEffect(() => {
+    if (!resumeOpen) return
+    const close = () => setResumeOpen(false)
+    const onPointerDown = (e) => {
+      if (!resumeRef.current?.contains(e.target)) close()
+    }
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") close()
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("keydown", onKeyDown)
+    window.addEventListener("scroll", close, { passive: true })
+    window.addEventListener("resize", close)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("scroll", close)
+      window.removeEventListener("resize", close)
+    }
+  }, [resumeOpen])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,6 +71,7 @@ export default function Header() {
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
     setIsMenuOpen(false)
+    setResumeOpen(false)
   }
 
   return (
@@ -72,12 +95,12 @@ export default function Header() {
             </span>
           </button>
 
-          <div className="hidden lg:flex items-center gap-1 font-display text-xs">
+          <div className="hidden min-[900px]:flex items-center gap-0.5 xl:gap-1 font-display text-xs">
             {NAV_ITEMS.map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => scrollToSection(id)}
-                className={`px-3 py-2 rounded-md transition-colors ${
+                className={`px-2 xl:px-3 py-2 rounded-md whitespace-nowrap transition-colors ${
                   activeSection === id
                     ? "text-amber bg-amber/10"
                     : "text-ink-muted hover:text-ink"
@@ -89,10 +112,12 @@ export default function Header() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="relative hidden md:block">
+            <div ref={resumeRef} className="relative hidden md:block">
               <Button
                 size="sm"
                 onClick={() => setResumeOpen((v) => !v)}
+                aria-haspopup="menu"
+                aria-expanded={resumeOpen}
                 className="bg-amber text-void font-display font-semibold hover:bg-amber/90"
               >
                 <Download className="w-4 h-4 mr-2" />
@@ -100,13 +125,7 @@ export default function Header() {
                 <ChevronDown className="w-3.5 h-3.5 ml-1" />
               </Button>
               {resumeOpen && (
-                <>
-                  <button
-                    aria-label="Close resume menu"
-                    onClick={() => setResumeOpen(false)}
-                    className="fixed inset-0 cursor-default"
-                  />
-                  <div className="absolute right-0 mt-2 w-52 rounded-lg bg-surface border border-line shadow-xl overflow-hidden font-display text-xs z-50">
+                  <div role="menu" className="absolute right-0 mt-2 w-52 rounded-lg bg-surface border border-line shadow-xl overflow-hidden font-display text-xs z-50">
                     <a
                       href="/resumes/muhammad-faizan-resume-mern.pdf"
                       target="_blank"
@@ -126,12 +145,11 @@ export default function Header() {
                       Cloud Data resume
                     </a>
                   </div>
-                </>
               )}
             </div>
             <button
               onClick={() => setIsMenuOpen((v) => !v)}
-              className="lg:hidden text-ink-muted hover:text-ink p-2"
+              className="min-[900px]:hidden text-ink-muted hover:text-ink p-2"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -140,7 +158,7 @@ export default function Header() {
         </nav>
 
         {isMenuOpen && (
-          <div className="lg:hidden mt-4 p-4 rounded-lg bg-surface border border-line font-display text-sm">
+          <div className="min-[900px]:hidden mt-4 p-4 rounded-lg bg-surface border border-line font-display text-sm">
             <div className="flex flex-col">
               {NAV_ITEMS.map(({ id, label }) => (
                 <button
