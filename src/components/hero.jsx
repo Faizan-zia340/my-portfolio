@@ -1,14 +1,10 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
 import { Github, Linkedin, Mail, Briefcase, ArrowRight, ArrowUpRight, MapPin, Globe, Cloud } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-const StackNetwork = dynamic(() => import("@/components/3d/stack-network"), {
-  ssr: false,
-})
+import HeroOrbit from "@/components/hero-orbit"
 
 const ROLES = [
   "MERN Stack Developer",
@@ -66,10 +62,6 @@ export default function Hero() {
   return (
     <section id="home" className="relative pt-32 pb-20 px-6 min-h-screen flex items-center overflow-hidden">
       <div className="absolute inset-0 grid-backdrop -z-10" />
-      <div className="absolute right-0 top-0 w-full max-w-xl h-[32rem] -z-10 opacity-70">
-        <StackNetwork className="w-full h-full" />
-      </div>
-
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -124,6 +116,8 @@ export default function Hero() {
           </div>
         </motion.div>
 
+        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
+        <div>
         {/* Terminal-style rotating role line */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -219,6 +213,15 @@ export default function Hero() {
             </a>
           ))}
         </motion.div>
+        </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+        >
+          <HeroOrbit />
+        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -185,9 +185,9 @@ function DetailCard({ cert, index }) {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-28 px-6 bg-surface/40">
+    <section id="certifications" className="py-24 px-6 bg-surface/40">
       <div className="container mx-auto">
-        <div className="mb-16 max-w-2xl">
+        <div className="mb-12 max-w-2xl">
           <p className="font-display text-xs text-amber mb-3 section-eyebrow">05 / certifications</p>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">Certifications</h2>
           <p className="text-ink-muted text-lg leading-relaxed">

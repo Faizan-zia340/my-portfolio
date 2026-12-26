@@ -9,7 +9,7 @@ export default function StatsStrip() {
   return (
     <section aria-label="At a glance" className="px-6 pt-12">
       <div className="container mx-auto">
-        <dl className="grid grid-cols-2 md:grid-cols-4 gap-px max-w-3xl mx-auto rounded-lg overflow-hidden border border-line bg-line">
+        <dl className="grid grid-cols-2 md:grid-cols-4 gap-px w-full rounded-lg overflow-hidden border border-line bg-line">
           {STATS.map(({ value, label }) => (
             <div key={label} className="bg-surface p-5 flex flex-col-reverse">
               <dt className="text-xs text-ink-muted mt-1">{label}</dt>

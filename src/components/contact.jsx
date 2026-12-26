@@ -64,9 +64,9 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-28 px-6">
+    <section id="contact" className="py-24 px-6">
       <div className="container mx-auto">
-        <div className="mb-16 max-w-2xl">
+        <div className="mb-12 max-w-2xl">
           <p className="font-display text-xs text-amber mb-3 section-eyebrow">06 / contact</p>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
             Let&apos;s build something
@@ -77,7 +77,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+        <div className="w-full grid md:grid-cols-2 gap-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

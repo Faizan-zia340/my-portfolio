@@ -15,7 +15,7 @@ export default function IntroCard() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.45 }}
         >
-          <Card className="bg-surface border-line max-w-3xl mx-auto overflow-hidden">
+          <Card className="bg-surface border-line w-full overflow-hidden">
             <CardContent className="p-0 flex flex-col sm:flex-row items-stretch">
               <div className="relative w-full sm:w-48 h-56 sm:h-auto shrink-0">
                 <Image

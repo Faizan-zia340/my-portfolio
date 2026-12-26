@@ -55,9 +55,9 @@ const SKILL_GROUPS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-28 px-6 bg-surface/40">
+    <section id="skills" className="py-24 px-6 bg-surface/40">
       <div className="container mx-auto">
-        <div className="mb-16 max-w-2xl">
+        <div className="mb-12 max-w-2xl">
           <p className="font-display text-xs text-amber mb-3 section-eyebrow">04 / skills</p>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
             Skills, and where I used them

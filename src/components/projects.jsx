@@ -399,9 +399,9 @@ export default function Projects() {
   const filtered = tab === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === tab)
 
   return (
-    <section id="projects" className="py-28 px-6">
+    <section id="projects" className="py-24 px-6">
       <div className="container mx-auto">
-        <div className="mb-10 max-w-2xl">
+        <div className="mb-12 max-w-2xl">
           <p className="font-display text-xs text-amber mb-3 section-eyebrow">03 / projects</p>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
             Things I&apos;ve shipped

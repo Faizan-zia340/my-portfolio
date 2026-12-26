@@ -113,9 +113,9 @@ export default function Experience() {
   const job = TIMELINE[active]
 
   return (
-    <section id="experience" className="py-28 px-6 bg-surface/40">
+    <section id="experience" className="py-24 px-6 bg-surface/40">
       <div className="container mx-auto">
-        <div className="mb-16 max-w-2xl">
+        <div className="mb-12 max-w-2xl">
           <p className="font-display text-xs text-amber mb-3 section-eyebrow">02 / experience</p>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
             Where the time&apos;s gone
@@ -125,7 +125,7 @@ export default function Experience() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto grid md:grid-cols-[220px_1fr] gap-6">
+        <div className="w-full grid md:grid-cols-[220px_1fr] gap-6">
           {/* Tab list */}
           <div role="tablist" aria-label="Experience" className="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
             {TIMELINE.map((t, i) => (
