@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import ProjectModal from "@/components/project-modal"
+import ProjectReviews from "@/components/project-reviews"
 
 // Color tokens matching the site palette
 const C = { node: "#3ECF8E", react: "#58C4DC", amber: "#E8B85C", muted: "#8B94A3", cde: "#A78BFA" }
@@ -383,6 +384,7 @@ function TiltCard({ project, index, onOpen }) {
                 </Button>
               )}
             </div>
+            <ProjectReviews project={project} />
           </CardContent>
         </Card>
       </div>

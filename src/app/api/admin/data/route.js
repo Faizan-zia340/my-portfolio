@@ -1,0 +1,5 @@
+import {isAdmin,listRecords,putRecord,deleteRecord} from "@/lib/server-store"
+export const dynamic="force-dynamic"
+export async function GET(req){if(!isAdmin(req))return Response.json({error:"Login required."},{status:401});return Response.json({reviews:await listRecords("reviews"),messages:await listRecords("messages")})}
+export async function PATCH(req){if(!isAdmin(req))return Response.json({error:"Login required."},{status:401});const {kind,id,status}=await req.json();if(!["reviews","messages"].includes(kind)||!["approved","rejected","read","new"].includes(status))return Response.json({error:"Invalid."},{status:400});const rec=(await listRecords(kind)).find(r=>r.id===id);if(!rec)return Response.json({error:"Not found."},{status:404});rec.status=status;await putRecord(kind,rec);return Response.json({ok:true})}
+export async function DELETE(req){if(!isAdmin(req))return Response.json({error:"Login required."},{status:401});const {kind,id}=await req.json();if(!["reviews","messages"].includes(kind))return Response.json({error:"Invalid."},{status:400});await deleteRecord(kind,id);return Response.json({ok:true})}

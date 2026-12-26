@@ -1,0 +1,4 @@
+import crypto from "crypto"
+import {configured,setupError,putRecord,clean,validEmail,spam,rate} from "@/lib/server-store"
+export const dynamic="force-dynamic"
+export async function POST(req){if(!configured())return setupError();if(!rate(req,"message"))return Response.json({error:"Too many messages. Try later."},{status:429});const b=await req.json().catch(()=>({}));if(spam(req,b))return Response.json({ok:true});const rec={id:crypto.randomUUID(),name:clean(`${b.firstName||""} ${b.lastName||""}`,100),email:clean(b.email,120),subject:clean(b.subject,160),message:clean(b.message,3000),status:"new",createdAt:Date.now()};if(!rec.name||!validEmail(rec.email)||rec.message.length<3)return Response.json({error:"Please complete the form correctly."},{status:400});await putRecord("messages",rec);return Response.json({ok:true})}

@@ -20,7 +20,7 @@ const SOCIALS = [
   { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
 ]
 
-const initialForm = { firstName: "", lastName: "", email: "", subject: "", message: "" }
+const initialForm = { firstName: "", lastName: "", email: "", subject: "", message: "", website: "" }
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm)
@@ -56,13 +56,8 @@ export default function Contact() {
       setStatus("sent")
       setForm(initialForm)
     } catch (err) {
-      const subject = encodeURIComponent(form.subject || `Portfolio message from ${form.firstName}`)
-      const body = encodeURIComponent(
-        `${form.message}\n\n— ${form.firstName} ${form.lastName}\n${form.email}`
-      )
-      window.location.href = `mailto:ziafaizan340@gmail.com?subject=${subject}&body=${body}`
-      setStatus("sent")
-      setForm(initialForm)
+      setStatus("error")
+      setErrors({ message: err.message })
     } finally {
       setTimeout(() => setStatus("idle"), 4000)
     }
@@ -211,6 +206,7 @@ export default function Contact() {
                     {errors.message && <p className="text-xs text-amber mt-1">{errors.message}</p>}
                   </div>
 
+                  <input tabIndex="-1" autoComplete="off" name="website" value={form.website} onChange={handleChange} className="hidden" aria-hidden="true" />
                   <Button
                     type="submit"
                     disabled={status === "sending"}
