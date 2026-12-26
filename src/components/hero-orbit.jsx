@@ -101,7 +101,7 @@ export default function HeroOrbit() {
   }, [])
 
   return (
-    <div className="relative rounded-xl border border-line bg-surface/40 overflow-hidden">
+    <div className="relative bg-transparent">
       <canvas
         ref={ref}
         aria-label="Interactive orbit of React, Node, MongoDB, Snowflake, Kafka and Airflow around faizan.dev. Move your cursor over it and the nodes scatter."
