@@ -9,6 +9,7 @@ const DAY = 86400
 // Run per request; the sitemap reads below stay cached for a day.
 // A static route cached the fallback when the build-time read failed.
 export const dynamic = "force-dynamic"
+export const maxDuration = 60
 
 async function getText(url) {
   const res = await fetch(url, {
@@ -29,11 +30,10 @@ export async function GET() {
     ].map((m) => m[0])
     if (files.length < 10) throw new Error("sitemap shape changed")
 
-    let pages = 0
-    for (let i = 0; i < files.length; i += 8) {
-      const batch = await Promise.all(files.slice(i, i + 8).map(getText))
-      for (const xml of batch) pages += xml.split("<loc>").length - 1
-    }
+    // All city sitemaps in parallel: batching took over 7 seconds and
+    // timed out on Vercel, which is why the fallback kept showing.
+    const all = await Promise.all(files.map(getText))
+    const pages = all.reduce((sum, xml) => sum + xml.split("<loc>").length - 1, 0)
     if (pages < 1000 || pages > 50000) throw new Error("count out of range")
 
     return NextResponse.json(
