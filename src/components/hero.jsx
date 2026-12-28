@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { Github, Linkedin, Mail, Briefcase, ArrowRight, ArrowUpRight, MapPin, Globe, Cloud } from "lucide-react"
+import { ArrowRight, ArrowUpRight, MapPin, Globe, Cloud } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import HeroOrbit from "@/components/hero-orbit"
+import SocialIcons from "@/components/social-icons"
 
 const ROLES = [
   "MERN Stack Developer",
@@ -193,25 +194,9 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.55 }}
-          className="flex items-center justify-center lg:justify-start gap-6"
+          className="flex items-center justify-center lg:justify-start"
         >
-          {[
-            { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
-            { icon: Linkedin, href: "https://www.linkedin.com/in/muhammadfaizan-zia/", label: "LinkedIn" },
-            { icon: Briefcase, href: "https://www.fiverr.com/faizy_sheikh340", label: "Fiverr" },
-            { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
-          ].map(({ icon: Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="text-ink-muted hover:text-amber transition-colors hover:scale-110 transform"
-            >
-              <Icon className="w-6 h-6" />
-            </a>
-          ))}
+          <SocialIcons />
         </motion.div>
         </div>
         <motion.div

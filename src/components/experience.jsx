@@ -48,6 +48,7 @@ const TIMELINE = [
   },
   {
     title: "BS Computer Science",
+    tab: "Education",
     company: "FUUAST, Karachi",
     icon: GraduationCap,
     period: "Feb 2023 – Feb 2027",
