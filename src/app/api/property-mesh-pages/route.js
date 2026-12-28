@@ -40,7 +40,11 @@ export async function GET() {
       { pages, live: true },
       { headers: { "Cache-Control": `public, s-maxage=${DAY}, stale-while-revalidate=${DAY}` } }
     )
-  } catch {
-    return NextResponse.json({ pages: FALLBACK, live: false })
+  } catch (err) {
+    return NextResponse.json({
+      pages: FALLBACK,
+      live: false,
+      error: String(err && err.message ? err.message : err),
+    })
   }
 }
