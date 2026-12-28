@@ -1,6 +1,7 @@
 "use client"
 
-import { Github, Linkedin, Mail, Briefcase, ChevronRight, TerminalSquare } from "lucide-react"
+import { ChevronRight, TerminalSquare } from "lucide-react"
+import SocialIcons from "@/components/social-icons"
 
 const QUICK_LINKS = ["about", "experience", "projects", "skills", "certifications", "contact"]
 const SERVICES = ["Full-stack web apps", "Cloud data pipelines", "ETL & data warehousing", "AI-powered SaaS"]
@@ -28,25 +29,7 @@ export default function Footer() {
               Building web apps with React and Node.js, and cloud data pipelines with Snowflake,
               Kafka and Airflow — from Karachi, for anywhere.
             </p>
-            <div className="flex gap-3">
-              {[
-                { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/muhammadfaizan-zia/", label: "LinkedIn" },
-                { icon: Briefcase, href: "https://www.fiverr.com/faizy_sheikh340", label: "Fiverr" },
-            { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
-              ].map(({ icon: Icon, href, label }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-10 h-10 rounded-lg bg-surface-2 border border-line flex items-center justify-center hover:border-amber/50 hover:text-amber transition-colors"
-                >
-                  <Icon className="w-4.5 h-4.5" />
-                </a>
-              ))}
-            </div>
+            <SocialIcons />
           </div>
 
           <div>

@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Mail, Phone, MapPin, Github, Linkedin, Briefcase, ArrowRight, Check } from "lucide-react"
+import { Mail, Phone, MapPin, ArrowRight, Check } from "lucide-react"
+import SocialIcons from "@/components/social-icons"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
@@ -11,13 +12,6 @@ const CONTACT_LINKS = [
   { icon: Mail, label: "Email", value: "ziafaizan340@gmail.com", href: "mailto:ziafaizan340@gmail.com" },
   { icon: Phone, label: "Phone", value: "+92 340 8730384", href: "tel:+923408730384" },
   { icon: MapPin, label: "Location", value: "Karachi, Pakistan", href: "https://maps.google.com/?q=Karachi,Pakistan" },
-]
-
-const SOCIALS = [
-  { icon: Github, href: "https://github.com/Faizan-zia340", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/muhammadfaizan-zia/", label: "LinkedIn" },
-  { icon: Briefcase, href: "https://www.fiverr.com/faizy_sheikh340", label: "Fiverr" },
-  { icon: Mail, href: "mailto:ziafaizan340@gmail.com", label: "Email" },
 ]
 
 const initialForm = { firstName: "", lastName: "", email: "", subject: "", message: "", website: "" }
@@ -105,20 +99,7 @@ export default function Contact() {
               ))}
             </div>
 
-            <div className="flex gap-4">
-              {SOCIALS.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-11 h-11 rounded-lg bg-surface-2 border border-line flex items-center justify-center hover:border-amber/50 hover:text-amber transition-colors text-ink-muted"
-                >
-                  <Icon className="w-5 h-5" />
-                </a>
-              ))}
-            </div>
+            <SocialIcons />
           </motion.div>
 
           <motion.div
