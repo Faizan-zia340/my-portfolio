@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 
 // Exact live count of Property Mesh SEO landing pages, read from the
-// public sitemap. Cached for a day, so visitors never wait on it and
+// public sitemap each day. Cached, so visitors never wait on it and
 // Property Mesh gets at most one sitemap read per day from here.
 const FALLBACK = 3179 // counted from the sitemap on 2026-12-28
 const DAY = 86400
