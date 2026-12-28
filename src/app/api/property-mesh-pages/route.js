@@ -1,0 +1,39 @@
+import { NextResponse } from "next/server"
+
+// Exact live count of Property Mesh SEO landing pages, read from the
+// public sitemap. Cached for a day, so visitors never wait on it and
+// Property Mesh gets at most one sitemap read per day from here.
+const FALLBACK = 3179 // counted from the sitemap on 2026-12-28
+const DAY = 86400
+
+async function getText(url) {
+  const res = await fetch(url, { next: { revalidate: DAY } })
+  if (!res.ok) throw new Error(`sitemap ${res.status}`)
+  return res.text()
+}
+
+export async function GET() {
+  try {
+    const index = await getText("https://propertymesh.ca/sitemap.xml")
+    const files = [
+      ...index.matchAll(
+        /https:\/\/propertymesh\.ca\/sitemap\/seo-landing-[^<]+\.xml/g
+      ),
+    ].map((m) => m[0])
+    if (files.length < 10) throw new Error("sitemap shape changed")
+
+    let pages = 0
+    for (let i = 0; i < files.length; i += 8) {
+      const batch = await Promise.all(files.slice(i, i + 8).map(getText))
+      for (const xml of batch) pages += xml.split("<loc>").length - 1
+    }
+    if (pages < 1000 || pages > 50000) throw new Error("count out of range")
+
+    return NextResponse.json(
+      { pages, live: true },
+      { headers: { "Cache-Control": `public, s-maxage=${DAY}, stale-while-revalidate=${DAY}` } }
+    )
+  } catch {
+    return NextResponse.json({ pages: FALLBACK, live: false })
+  }
+}
