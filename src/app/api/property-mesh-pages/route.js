@@ -6,8 +6,15 @@ import { NextResponse } from "next/server"
 const FALLBACK = 3179 // counted from the sitemap on 2026-12-28
 const DAY = 86400
 
+// Run per request; the sitemap reads below stay cached for a day.
+// A static route cached the fallback when the build-time read failed.
+export const dynamic = "force-dynamic"
+
 async function getText(url) {
-  const res = await fetch(url, { next: { revalidate: DAY } })
+  const res = await fetch(url, {
+    next: { revalidate: DAY },
+    headers: { "user-agent": "Mozilla/5.0 (compatible; faizan.dev stats)" },
+  })
   if (!res.ok) throw new Error(`sitemap ${res.status}`)
   return res.text()
 }
