@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { ArrowRight, ArrowUpRight, MapPin, Globe, Cloud } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -53,6 +53,53 @@ function useTypewriter(words, speed = 55, pause = 1500) {
   return text
 }
 
+// Name letters scatter gently from the pointer and spring back.
+function ParticleName() {
+  const ref = useRef(null)
+  const move = (e) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    ref.current?.querySelectorAll("[data-letter]").forEach((s) => {
+      const r = s.getBoundingClientRect()
+      const dx = r.left + r.width / 2 - e.clientX
+      const dy = r.top + r.height / 2 - e.clientY
+      const d = Math.hypot(dx, dy)
+      if (d < 110 && d > 0) {
+        const f = ((110 - d) / 110) * 20
+        s.style.transform = `translate(${(dx / d) * f}px, ${(dy / d) * f}px)`
+        s.style.color = "#E8B85C"
+      } else {
+        s.style.transform = ""
+        s.style.color = ""
+      }
+    })
+  }
+  const reset = () =>
+    ref.current?.querySelectorAll("[data-letter]").forEach((s) => {
+      s.style.transform = ""
+      s.style.color = ""
+    })
+  const line = (word) => (
+    <span className="block text-4xl sm:text-5xl lg:text-6xl text-ink" aria-hidden="true">
+      {word.split("").map((ch, i) => (
+        <span
+          key={i}
+          data-letter
+          className="inline-block transition-[transform,color] duration-500 ease-out will-change-transform"
+        >
+          {ch}
+        </span>
+      ))}
+    </span>
+  )
+  return (
+    <span ref={ref} onPointerMove={move} onPointerLeave={reset} className="block cursor-default select-none">
+      <span className="sr-only">MUHAMMAD FAIZAN</span>
+      {line("MUHAMMAD")}
+      {line("FAIZAN")}
+    </span>
+  )
+}
+
 export default function Hero() {
   const typed = useTypewriter(ROLES)
 
@@ -97,8 +144,7 @@ export default function Hero() {
           </div>
 
           <h1 className="font-display font-bold text-center leading-[1.05] my-6 text-balance">
-            <span className="block text-4xl sm:text-5xl lg:text-6xl text-ink">MUHAMMAD</span>
-            <span className="block text-4xl sm:text-5xl lg:text-6xl text-ink">FAIZAN</span>
+            <ParticleName />
           </h1>
 
           <div className="hidden md:flex items-center gap-6">

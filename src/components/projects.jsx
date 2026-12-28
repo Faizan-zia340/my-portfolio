@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { Github, ArrowRight, Star, Box, Workflow, Cloud } from "lucide-react"
@@ -247,6 +247,15 @@ const TABS = [
 
 function TiltCard({ project, index, onOpen }) {
   const cardRef = useRef(null)
+  const imageRef = useRef(null)
+  const reduceMotion = useReducedMotion()
+  // Portal zoom, Penlix only: scrolling into the card zooms its image.
+  const { scrollYProgress } = useScroll({
+    target: imageRef,
+    offset: ["start end", "center center"],
+  })
+  const portalScale = useTransform(scrollYProgress, [0, 1], [1, 1.35])
+  const isPenlix = project.title === "Penlix"
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const isCde = project.category === "cde"
   // If the image file isn't in /public yet, fall back to the icon placeholder.
@@ -303,15 +312,20 @@ function TiltCard({ project, index, onOpen }) {
                   />
                 </div>
               ) : showImage ? (
-                <div className="relative w-full aspect-video bg-surface-2">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    onError={() => setImgFailed(true)}
-                  />
+                <div ref={imageRef} className="relative w-full aspect-video bg-surface-2 overflow-hidden">
+                  <motion.div
+                    className="absolute inset-0"
+                    style={isPenlix && !reduceMotion ? { scale: portalScale } : undefined}
+                  >
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-top"
+                      onError={() => setImgFailed(true)}
+                    />
+                  </motion.div>
                 </div>
               ) : (
                 <div className="w-full aspect-[4/3] flex items-center justify-center bg-surface-2">
