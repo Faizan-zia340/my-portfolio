@@ -12,12 +12,33 @@ export const dynamic = "force-dynamic"
 export const maxDuration = 60
 
 async function getText(url) {
-  const res = await fetch(url, {
-    next: { revalidate: DAY },
-    headers: { "user-agent": "Mozilla/5.0 (compatible; faizan.dev stats)" },
-  })
-  if (!res.ok) throw new Error(`sitemap ${res.status}`)
-  return res.text()
+  // Property Mesh answers 503 when hit too hard, so retry gently.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(url, {
+      next: { revalidate: DAY },
+      headers: { "user-agent": "Mozilla/5.0 (compatible; faizan.dev stats)" },
+    })
+    if (res.ok) return res.text()
+    if (res.status !== 503 && res.status !== 429) {
+      throw new Error(`sitemap ${res.status}`)
+    }
+    await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)))
+  }
+  throw new Error("sitemap 503 after retries")
+}
+
+async function mapPool(items, size, fn) {
+  const out = new Array(items.length)
+  let next = 0
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      while (next < items.length) {
+        const i = next++
+        out[i] = await fn(items[i])
+      }
+    })
+  )
+  return out
 }
 
 export async function GET() {
@@ -30,9 +51,8 @@ export async function GET() {
     ].map((m) => m[0])
     if (files.length < 10) throw new Error("sitemap shape changed")
 
-    // All city sitemaps in parallel: batching took over 7 seconds and
-    // timed out on Vercel, which is why the fallback kept showing.
-    const all = await Promise.all(files.map(getText))
+    // Four at a time: all 70 at once got a 503 from Property Mesh.
+    const all = await mapPool(files, 4, getText)
     const pages = all.reduce((sum, xml) => sum + xml.split("<loc>").length - 1, 0)
     if (pages < 1000 || pages > 50000) throw new Error("count out of range")
 
