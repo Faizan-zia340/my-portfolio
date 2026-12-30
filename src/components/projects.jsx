@@ -133,6 +133,25 @@ const PROJECTS = [
       edges: [["browser", "js"], ["js", "auth"], ["js", "db"]],
     },
   },
+  {
+    category: "webdev",
+    title: "SMIT-LMS",
+    caseStudy: "smit-lms",
+    description: "Learning management system built with Ahad and Ghufran, with admin, teacher and student parts. I built the teacher part.",
+    image: "/images/smit-lms-preview.svg",
+    technologies: ["React", "JavaScript"],
+    live: "https://smit-lms-ten.vercel.app",
+    featured: false,
+    architecture: {
+      nodes: [
+        { id: "browser", label: "Browser", color: C.muted, position: [-3.6, 0, 0] },
+        { id: "app", label: "React App", color: C.react, position: [-1.2, 0.4, 0] },
+        { id: "teacher", label: "Teacher Part, My Work", color: C.node, position: [1.6, 0.8, 0] },
+        { id: "others", label: "Admin and Student Parts", color: C.amber, position: [1.6, -0.8, 0] },
+      ],
+      edges: [["browser", "app"], ["app", "teacher"], ["app", "others"]],
+    },
+  },
   // ---------- CDE (Cloud / Data Engineering) ----------
   {
     category: "cde",

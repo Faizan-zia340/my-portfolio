@@ -132,6 +132,32 @@ export const CASE_STUDIES = [
     ],
   },
   {
+    slug: "smit-lms",
+    title: "SMIT-LMS",
+    tagline: "Learning management system built with Ahad and Ghufran. I built the teacher part.",
+    status: "Live site. The code is private, so there is no code link here.",
+    live: "https://smit-lms-ten.vercel.app",
+    image: "/images/smit-lms-preview.svg",
+    imageAlt: "SMIT-LMS cover with a class board and course list",
+    stack: ["React", "JavaScript"],
+    sections: [
+      {
+        heading: "What it is",
+        bullets: [
+          "SMIT-LMS is a learning management system with three parts, one for admin, one for teachers and one for students.",
+          "It is built with React and JavaScript and the live site is open to visit.",
+        ],
+      },
+      {
+        heading: "Who built what",
+        bullets: [
+          "I built this with Ahad and Ghufran. The whole system is our shared work, not mine alone.",
+          "My part was the teacher part of the system.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "aws-glue-redshift-etl",
     title: "AWS Glue + Redshift ETL Pipeline",
     tagline: "Step Functions-orchestrated ETL that loads a customer-reviews CSV into Redshift Serverless and exports a report back to S3.",

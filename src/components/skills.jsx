@@ -12,11 +12,11 @@ const SKILL_GROUPS = [
     icon: Code2,
     color: "text-react",
     skills: [
-      { name: "React", used: WEB_APPS },
+      { name: "React", used: [...WEB_APPS, "SMIT-LMS"] },
       { name: "Tailwind CSS", used: WEB_APPS },
       { name: "Framer Motion", used: ["Penlix", "Qarz-e-Hasna", "E-Digi-Shop", "This portfolio"] },
       { name: "Next.js", used: ["This portfolio"] },
-      { name: "JavaScript", used: ["Blogging Web"] },
+      { name: "JavaScript", used: ["Blogging Web", "SMIT-LMS"] },
     ],
   },
   {
@@ -47,7 +47,7 @@ const SKILL_GROUPS = [
     color: "text-amber",
     skills: [
       { name: "Git & GitHub", used: ["Every project"] },
-      { name: "Vercel", used: [...WEB_APPS, "Blogging Web"] },
+      { name: "Vercel", used: [...WEB_APPS, "Blogging Web", "SMIT-LMS"] },
       { name: "Docker", used: ["Weather ETL (Airflow + Docker)", "Snowflake SCD"] },
       { name: "Replit", used: ["Property Mesh", "Penlix"] },
       { name: "CMS and Technical SEO", used: ["Property Mesh"] },

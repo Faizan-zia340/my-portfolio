@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="SMIT-LMS class board and course list">
+<rect width="800" height="450" fill="#1e3a2f"/>
+<rect x="18" y="18" width="764" height="414" fill="none" stroke="#8a6844" stroke-width="10"/>
+<text x="52" y="96" font-family="Georgia,serif" font-size="52" font-weight="700" fill="#ffffff">SMIT-LMS</text>
+<text x="54" y="134" font-family="Arial,sans-serif" font-size="19" fill="#cfe3d6">Admin, teacher and student</text>
+<text x="54" y="164" font-family="Arial,sans-serif" font-size="19" fill="#cfe3d6">in one system</text>
+<line x1="54" y1="196" x2="330" y2="196" stroke="#d9a441" stroke-width="4"/>
+<text x="54" y="248" font-family="Georgia,serif" font-size="25" fill="#ffffff">Teacher part</text>
+<text x="54" y="282" font-family="Arial,sans-serif" font-size="18" fill="#cfe3d6">built by me, with Ahad</text>
+<text x="54" y="310" font-family="Arial,sans-serif" font-size="18" fill="#cfe3d6">and Ghufran</text>
+<rect x="54" y="356" width="86" height="10" rx="5" fill="#f5f5f0"/>
+<rect x="152" y="356" width="86" height="10" rx="5" fill="#d9a441"/>
+<rect x="430" y="118" width="318" height="84" rx="10" fill="#fffaf0"/>
+<rect x="430" y="118" width="10" height="84" fill="#d9a441"/>
+<text x="464" y="156" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#22312a">Teacher part</text>
+<text x="464" y="182" font-family="Arial,sans-serif" font-size="16" fill="#6b7a70">my work in the system</text>
+<path d="M700 152 l10 10 l18 -20" fill="none" stroke="#2e7d4f" stroke-width="5" stroke-linecap="round"/><rect x="430" y="220" width="318" height="84" rx="10" fill="#fffaf0"/>
+<rect x="430" y="220" width="10" height="84" fill="#d9a441"/>
+<text x="464" y="258" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#22312a">Admin part</text>
+<text x="464" y="284" font-family="Arial,sans-serif" font-size="16" fill="#6b7a70">built with the team</text>
+<path d="M700 254 l10 10 l18 -20" fill="none" stroke="#2e7d4f" stroke-width="5" stroke-linecap="round"/><rect x="430" y="322" width="318" height="84" rx="10" fill="#fffaf0"/>
+<rect x="430" y="322" width="10" height="84" fill="#d9a441"/>
+<text x="464" y="360" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#22312a">Student part</text>
+<text x="464" y="386" font-family="Arial,sans-serif" font-size="16" fill="#6b7a70">built with the team</text>
+<path d="M700 356 l10 10 l18 -20" fill="none" stroke="#2e7d4f" stroke-width="5" stroke-linecap="round"/>
+</svg>
