@@ -10,6 +10,11 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  },
+  async redirects() {
+    return [{ source: "/projects/verzo", destination: "/projects/penlix", permanent: true }];
   },
   async headers() {
     return [

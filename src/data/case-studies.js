@@ -1,23 +1,21 @@
 // Every statement here comes from the project's own README, docs or code.
 export const CASE_STUDIES = [
   {
-    slug: "verzo",
+    slug: "penlix",
     title: "Penlix",
-    tagline: "AI content SaaS that writes blog posts, social posts and cold emails in 23 languages.",
+    tagline: "AI content SaaS that writes blog posts, social posts and cold emails in 108 languages.",
     status: "Live demo on Vercel.",
-    github: "https://github.com/Faizan-zia340/Penlix",
     live: "https://penlix-ecru.vercel.app/",
-    image: "/images/penlix.png",
+    image: "/images/penlix-preview.svg",
     imageAlt: "Penlix landing page",
-    stack: ["React", "Vite", "Tailwind CSS", "Express", "Socket.io", "MongoDB Atlas", "Google Gemini", "JWT"],
+    stack: ["React", "Vite", "Tailwind CSS", "Express", "MongoDB Atlas", "Google Gemini", "JWT"],
     sections: [
       {
         heading: "What it does",
         bullets: [
           "Users register, get free credits, and spend credits to generate content with a streaming AI response.",
-          "Generates blog posts, social media posts and cold emails in 23 languages and dialects.",
+          "Generates blog posts, social media posts and cold emails in 108 languages.",
           "Uses a dual-agent prompt and scores each result for quality.",
-          "Lets users upload a PDF, extracts its text and builds content from it, and exports content to PDF.",
           "Keeps a content history, a dashboard with charts and an admin area, and embeds Unsplash images into generated content.",
         ],
       },
@@ -31,7 +29,7 @@ export const CASE_STUDIES = [
       {
         heading: "Architecture decisions",
         bullets: [
-          "The React/Vite frontend and the Express backend are separate services. The backend uses Socket.io and streaming responses, which Vercel serverless functions cannot hold open, so the backend runs as its own Node service (configured for Render).",
+          "The React/Vite frontend and the Express backend are separate services. The backend streams generation responses, so it runs as its own Node service instead of a serverless function.",
           "The JWT is delivered in an httpOnly, SameSite=Lax cookie instead of localStorage.",
           "Protection: helmet, a global rate limit plus 10 requests per hour per user on generation routes, Joi validation that strips unknown fields, and a startup check that fails fast if the database URI, JWT secret or Gemini key is missing.",
         ],
@@ -45,7 +43,7 @@ export const CASE_STUDIES = [
       },
       {
         heading: "Not live yet",
-        bullets: ["Stripe checkout code is in place but not configured, so billing is off and the app runs on free credits."],
+        bullets: ["Billing is not live yet. The app runs on free credits while payment setup is pending."],
       },
     ],
   },

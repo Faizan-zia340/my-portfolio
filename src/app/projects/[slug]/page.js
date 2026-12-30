@@ -44,14 +44,16 @@ export default function CaseStudyPage({ params }) {
         <p className="text-lg text-ink-muted leading-relaxed mb-6">{c.tagline}</p>
 
         <div className="flex flex-wrap gap-3 mb-8">
-          <a
-            href={c.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-line text-sm hover:border-amber/50 hover:text-amber transition-colors"
-          >
-            <Github className="w-4 h-4" /> Code
-          </a>
+          {c.github && (
+            <a
+              href={c.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-line text-sm hover:border-amber/50 hover:text-amber transition-colors"
+            >
+              <Github className="w-4 h-4" /> Code
+            </a>
+          )}
           {c.live && (
             <a
               href={c.live}

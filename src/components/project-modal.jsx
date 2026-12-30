@@ -60,12 +60,14 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           <div className="flex items-center gap-3 mt-6">
-            <Button asChild variant="outline" size="sm" className="border-line text-ink-muted hover:text-ink hover:bg-surface-2">
-              <a href={project.github} target="_blank" rel="noopener noreferrer">
-                <Github className="w-4 h-4 mr-2" />
-                Code
-              </a>
-            </Button>
+            {project.github && (
+              <Button asChild variant="outline" size="sm" className="border-line text-ink-muted hover:text-ink hover:bg-surface-2">
+                <a href={project.github} target="_blank" rel="noopener noreferrer">
+                  <Github className="w-4 h-4 mr-2" />
+                  Code
+                </a>
+              </Button>
+            )}
             {project.caseStudy && (
               <Button asChild variant="outline" size="sm" className="border-line text-ink-muted hover:text-ink hover:bg-surface-2">
                 <Link href={`/projects/${project.caseStudy}`}>Case study</Link>

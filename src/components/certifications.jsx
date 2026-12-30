@@ -82,7 +82,7 @@ function BadgeCard({ cert, index }) {
   const content = (
     <Card className="bg-surface border-line hover:border-amber/40 card-lift h-full group">
       <CardContent className="p-5 flex flex-col items-center text-center">
-        <div className="relative w-full aspect-square mb-3">
+        <div className="relative w-28 h-28 mb-3">
           <Image
             src={cert.image}
             alt={`${cert.title} — ${cert.program}`}
@@ -124,13 +124,13 @@ function BadgeCard({ cert, index }) {
 function DetailCard({ cert, index }) {
   const href = fileFor(cert.slug)
   const thumb = (
-    <div className="relative w-full aspect-[3/2] bg-surface-2 overflow-hidden">
+    <div className="relative w-full aspect-[7/5] bg-white overflow-hidden">
       <Image
         src={`/images/certifications/${cert.slug}.jpg`}
         alt={`${cert.title} certificate`}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="object-cover group-hover:scale-105 transition-transform duration-500"
+        className="object-contain group-hover:scale-105 transition-transform duration-500"
       />
     </div>
   )
@@ -206,7 +206,7 @@ export default function Certifications() {
         </div>
 
         <h3 className="font-display text-sm text-ink-muted mb-5">Snowflake Hands-On Essentials</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 items-start">
           {SNOWFLAKE_BADGES.map((cert, index) => (
             <BadgeCard key={cert.title} cert={cert} index={index} />
           ))}

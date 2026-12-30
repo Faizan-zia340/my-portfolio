@@ -19,7 +19,7 @@ const initialForm = { firstName: "", lastName: "", email: "", subject: "", messa
 export default function Contact() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState("idle") // idle | sending | sent | error
+  const [status, setStatus] = useState("idle") // idle | sending | sent | mail
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -49,11 +49,17 @@ export default function Contact() {
       await api.submitContact(form)
       setStatus("sent")
       setForm(initialForm)
-    } catch (err) {
-      setStatus("error")
-      setErrors({ message: err.message })
+    } catch {
+      // Saving is unavailable, so hand the message to the visitor
+      // email app instead of losing it.
+      const subject = encodeURIComponent(form.subject || "Portfolio message")
+      const body = encodeURIComponent(
+        `${form.firstName} ${form.lastName}\n${form.email}\n\n${form.message}`
+      )
+      window.location.href = `mailto:ziafaizan340@gmail.com?subject=${subject}&body=${body}`
+      setStatus("mail")
     } finally {
-      setTimeout(() => setStatus("idle"), 4000)
+      setTimeout(() => setStatus("idle"), 6000)
     }
   }
 
@@ -66,7 +72,7 @@ export default function Contact() {
             Let&apos;s build something
           </h2>
           <p className="text-ink-muted text-lg leading-relaxed">
-            Open to new opportunities and interesting projects — reach out any way that works
+            Open to new opportunities and interesting projects. Reach out any way that works
             for you.
           </p>
         </div>
@@ -197,6 +203,8 @@ export default function Contact() {
                       <>
                         <Check className="w-4 h-4 mr-2" /> Message sent
                       </>
+                    ) : status === "mail" ? (
+                      "Your email app should open with the message ready"
                     ) : status === "sending" ? (
                       "Sending..."
                     ) : (
@@ -207,7 +215,7 @@ export default function Contact() {
                     )}
                   </Button>
                   <p className="text-xs text-ink-muted text-center">
-                    Your message is saved securely — I&apos;ll get back to you by email.
+                    If saving is unavailable, your email app opens with the message ready to send.
                   </p>
                 </form>
               </CardContent>

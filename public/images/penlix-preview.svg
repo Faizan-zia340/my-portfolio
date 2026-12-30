@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Penlix home page">
+<rect width="800" height="450" fill="#101410"/>
+<rect x="36" y="28" width="36" height="36" rx="9" fill="#c8a24a"/>
+<text x="54" y="54" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#101410">P</text>
+<text x="84" y="54" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#f2ead8">Penlix</text>
+<text x="400" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="700" fill="#f2ead8">Write content that</text>
+<text x="400" y="202" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="700" fill="#f2ead8">converts</text>
+<text x="400" y="246" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#c9c2ae">Blogs, emails, social posts and ads in 108 languages</text>
+<rect x="300" y="282" width="200" height="48" rx="8" fill="#c8a24a"/>
+<text x="400" y="312" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#101410">Start writing</text>
+<g font-family="monospace" font-size="14" fill="#c9c2ae" text-anchor="middle">
+<text x="220" y="392">Blog posts</text>
+<text x="400" y="392">Cold emails</text>
+<text x="580" y="392">Social posts</text>
+</g>
+</svg>

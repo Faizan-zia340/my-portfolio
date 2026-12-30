@@ -23,10 +23,9 @@ const SKILL_GROUPS = [
     icon: Server,
     color: "text-node",
     skills: [
-      { name: "Node.js & Express", used: ["Penlix"] },
-      { name: "MongoDB", used: ["Penlix"] },
+      { name: "Node.js & Express", used: ["Penlix", "Qarz-e-Hasna"] },
+      { name: "MongoDB", used: ["Penlix", "Qarz-e-Hasna"] },
       { name: "Firebase", used: ["E-Digi-Shop"] },
-      { name: "Supabase", used: ["NEXUS-AI (in progress)"] },
     ],
   },
   {
@@ -63,7 +62,7 @@ export default function Skills() {
             Skills, and where I used them
           </h2>
           <p className="text-ink-muted text-lg leading-relaxed">
-            Every skill is tied to a project you can open above.
+            Each skill names where I used it.
           </p>
         </div>
 

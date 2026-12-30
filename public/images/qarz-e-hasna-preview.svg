@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Qarz-e-Hasna home page">
+<rect width="800" height="450" fill="#f7f1e3"/>
+<g fill="#d8c9a3"><circle cx="60" cy="90" r="2"/><circle cx="140" cy="90" r="2"/><circle cx="220" cy="90" r="2"/><circle cx="60" cy="170" r="2"/><circle cx="140" cy="170" r="2"/><circle cx="220" cy="170" r="2"/><circle cx="60" cy="250" r="2"/><circle cx="140" cy="250" r="2"/><circle cx="220" cy="250" r="2"/></g>
+<rect x="36" y="24" width="34" height="42" rx="4" fill="#14532d"/>
+<rect x="44" y="24" width="5" height="42" fill="#b8860b"/>
+<text x="82" y="52" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#14532d">Qarz-e-Hasna</text>
+<text x="36" y="122" font-family="monospace" font-size="14" fill="#7a5c00">Ledger note: 0% interest, always</text>
+<text x="36" y="172" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#14532d">Borrow with dignity.</text>
+<text x="36" y="216" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#14532d">Repay without interest.</text>
+<text x="36" y="254" font-family="Arial,sans-serif" font-size="16" fill="#4b4232">Wedding, roof, shop or semester fees.</text>
+<rect x="36" y="292" width="190" height="46" rx="5" fill="#14532d"/>
+<text x="131" y="321" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff">Open an account</text>
+<rect x="470" y="110" width="294" height="270" rx="8" fill="#fffdf6" stroke="#d8c9a3"/>
+<text x="496" y="148" font-family="monospace" font-size="13" fill="#7a5c00">EXAMPLE ENTRY</text>
+<text x="496" y="188" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#14532d">Business Startup Loan</text>
+<g font-family="monospace" font-size="16" fill="#333333">
+<text x="496" y="236">Principal</text><text x="738" y="236" text-anchor="end">PKR 10,00,000</text>
+<text x="496" y="276">Term</text><text x="738" y="276" text-anchor="end">5 years</text>
+<text x="496" y="316">Interest rate</text><text x="738" y="316" text-anchor="end">0.00%</text>
+</g>
+<line x1="496" y1="252" x2="738" y2="252" stroke="#d8c9a3" stroke-dasharray="3 5"/>
+<line x1="496" y1="292" x2="738" y2="292" stroke="#d8c9a3" stroke-dasharray="3 5"/>
+</svg>

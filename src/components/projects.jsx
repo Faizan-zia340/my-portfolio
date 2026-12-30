@@ -19,28 +19,28 @@ const PROJECTS = [
   {
     category: "webdev",
     title: "Penlix",
-    caseStudy: "verzo",
+    caseStudy: "penlix",
     description: "AI content SaaS for generating, refining, organizing and exporting marketing content.",
-    image: "/images/penlix.png",
+    image: "/images/penlix-preview.svg",
     technologies: ["React.js", "Express.js", "MongoDB", "Google Gemini", "RAG"],
-    github: "https://github.com/Faizan-zia340/Penlix",
     live: "https://penlix-ecru.vercel.app/",
     featured: true,
     architecture: {
       nodes: [
-        { id: "browser", label: "Browser", color: C.muted, position: [-3, 0, 0] },
-        { id: "react", label: "React Client", color: C.react, position: [-1, 0.5, 0] },
-        { id: "api", label: "Express API", color: C.amber, position: [1, -0.3, 0] },
-        { id: "rag", label: "RAG Retrieval", color: C.amber, position: [1, 1.2, 0.5] },
-        { id: "gemini", label: "Google Gemini", color: C.node, position: [3, 0, 0] },
+        { id: "browser", label: "Browser", color: C.muted, position: [-4.2, 0, 0] },
+        { id: "react", label: "React Client", color: C.react, position: [-2.1, 0.7, 0] },
+        { id: "api", label: "Express API", color: C.amber, position: [0, -0.5, 0] },
+        { id: "rag", label: "RAG Retrieval", color: C.amber, position: [0, 1.3, 0.5] },
+        { id: "gemini", label: "Google Gemini", color: C.node, position: [2.2, 0.7, 0] },
+        { id: "db", label: "MongoDB", color: C.node, position: [2.2, -0.9, 0] },
       ],
-      edges: [["browser", "react"], ["react", "api"], ["api", "rag"], ["api", "gemini"]],
+      edges: [["browser", "react"], ["react", "api"], ["api", "rag"], ["api", "gemini"], ["api", "db"]],
     },
   },
   {
     category: "webdev",
-    title: "Solar Saver Dashboard",
-    description: "React-based solar energy dashboard with an optimized Vite build.",
+    title: "Solar Saver",
+    description: "Solar quote site with pricing, coverage and a savings calculator for homeowners.",
     image: "/images/solar-saver-dashboard.png",
     technologies: ["React.js", "Vite", "Tailwind CSS"],
     github: "https://github.com/Faizan-zia340/solar-saver-react",
@@ -59,8 +59,8 @@ const PROJECTS = [
   {
     category: "webdev",
     title: "E-Digi-Shop",
-    description: "E-commerce site backed by Firebase with an optimized Vite build.",
-    image: "/images/e-digi-shop.png",
+    description: "Online shop with cart, wishlist, checkout payment choices and an admin dashboard, backed by Firebase.",
+    image: "/images/e-digi-shop-preview.svg",
     technologies: ["React.js", "Redux Toolkit", "Firebase", "Vite", "Tailwind CSS"],
     github: "https://github.com/Faizan-zia340/E-Digi-Shop",
     live: "https://e-digi-shop.vercel.app/",
@@ -79,8 +79,8 @@ const PROJECTS = [
     category: "webdev",
     title: "Qarz-e-Hasna",
     description: "Interest-free loan application platform for weddings, home construction, business and education.",
-    image: "/images/qarz-e-hasna.png",
-    technologies: ["React.js", "Vite", "Tailwind CSS", "Framer Motion"],
+    image: "/images/qarz-e-hasna-preview.svg",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
     github: "https://github.com/Faizan-zia340/Qarz-e-Hasna",
     live: "https://qarz-e-hasna.vercel.app/",
     featured: false,
@@ -88,10 +88,11 @@ const PROJECTS = [
       nodes: [
         { id: "browser", label: "Browser", color: C.muted, position: [-2.5, 0, 0] },
         { id: "ui", label: "React UI", color: C.react, position: [-0.5, 0.4, 0] },
-        { id: "form", label: "Loan Application Form", color: C.amber, position: [1.2, -0.3, 0] },
-        { id: "state", label: "Application State", color: C.node, position: [3, 0.2, 0] },
+        { id: "form", label: "Loan Form", color: C.amber, position: [0.8, -0.5, 0] },
+        { id: "api", label: "Express API", color: C.amber, position: [2.4, 0.5, 0] },
+        { id: "db", label: "MongoDB", color: C.node, position: [4, -0.2, 0] },
       ],
-      edges: [["browser", "ui"], ["ui", "form"], ["form", "state"]],
+      edges: [["browser", "ui"], ["ui", "form"], ["form", "api"], ["api", "db"]],
     },
   },
 
@@ -102,7 +103,6 @@ const PROJECTS = [
     image: "/images/cde/pakistan-weather-pipeline.png",
     description: "Serverless pipeline: OpenWeather API → S3 staging → Snowflake, scheduled by EventBridge.",
     technologies: ["AWS Lambda", "EventBridge", "S3", "Secrets Manager", "Snowflake", "Python"],
-    github: "https://github.com/Faizan-zia340/pakistan-weather-pipeline",
     featured: true,
     architecture: {
       nodes: [
@@ -254,7 +254,7 @@ function TiltCard({ project, index, onOpen }) {
     target: imageRef,
     offset: ["start end", "center center"],
   })
-  const portalScale = useTransform(scrollYProgress, [0, 1], [1, 1.35])
+  const portalScale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
   const isPenlix = project.title === "Penlix"
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const isCde = project.category === "cde"
@@ -281,33 +281,33 @@ function TiltCard({ project, index, onOpen }) {
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.35, delay: (index % 3) * 0.06 }}
       style={{ perspective: 1000 }}
-      className="h-full"
+      className=""
     >
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={resetTilt}
-        className="h-full"
+        className=""
         style={{
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           transition: "transform 0.15s ease-out",
         }}
       >
-        <Card className="group bg-surface border-line hover:border-amber/40 glow-hover overflow-hidden h-full">
-          <CardContent className="p-6 flex flex-col h-full">
+        <Card className="group bg-surface border-line hover:border-amber/40 glow-hover overflow-hidden">
+          <CardContent className="p-6 flex flex-col">
             <button
               onClick={() => onOpen(project)}
               className="relative rounded-lg overflow-hidden mb-4 border border-line w-full block cursor-pointer"
               aria-label={`View ${project.title} architecture`}
             >
               {showImage && isCde ? (
-                <div className="relative w-full aspect-[4/3] bg-surface-2">
+                <div className="relative w-full aspect-[2/1] bg-surface-2">
                   <Image
                     src={project.image}
                     alt={`${project.title} pipeline diagram`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                    className="object-contain p-1 group-hover:scale-105 transition-transform duration-500"
                     onError={() => setImgFailed(true)}
                   />
                 </div>
@@ -322,7 +322,7 @@ function TiltCard({ project, index, onOpen }) {
                       alt={project.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top"
+                      className="object-contain"
                       onError={() => setImgFailed(true)}
                     />
                   </motion.div>
@@ -374,12 +374,14 @@ function TiltCard({ project, index, onOpen }) {
               ))}
             </div>
             <div className="flex items-center justify-between gap-3 mt-auto">
-              <Button asChild variant="outline" size="sm" className="border-line text-ink-muted hover:text-ink hover:bg-surface-2 flex-1 group/btn">
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
-                  <Github className="w-4 h-4 mr-2" />
-                  Code
-                </a>
-              </Button>
+              {project.github && (
+                <Button asChild variant="outline" size="sm" className="border-line text-ink-muted hover:text-ink hover:bg-surface-2 flex-1 group/btn">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
+                    <Github className="w-4 h-4 mr-2" />
+                    Code
+                  </a>
+                </Button>
+              )}
               {isCde ? (
                 <Button
                   onClick={() => onOpen(project)}
@@ -421,7 +423,7 @@ export default function Projects() {
             Things I&apos;ve shipped
           </h2>
           <p className="text-ink-muted text-lg leading-relaxed">
-            Two tracks — web apps with live demos, and cloud data pipelines with live 3D flow diagrams.
+            Web apps with live demos, and cloud data pipelines with flow diagrams.
           </p>
         </div>
 
@@ -441,7 +443,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, index) => (
               <TiltCard key={project.title} project={project} index={index} onOpen={setActiveProject} />

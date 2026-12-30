@@ -64,7 +64,7 @@ function ParticleName() {
       const dy = r.top + r.height / 2 - e.clientY
       const d = Math.hypot(dx, dy)
       if (d < 110 && d > 0) {
-        const f = ((110 - d) / 110) * 20
+        const f = ((110 - d) / 110) * 7
         s.style.transform = `translate(${(dx / d) * f}px, ${(dy / d) * f}px)`
         s.style.color = "#E8B85C"
       } else {
@@ -79,7 +79,7 @@ function ParticleName() {
       s.style.color = ""
     })
   const line = (word) => (
-    <span className="block text-4xl sm:text-5xl lg:text-6xl text-ink" aria-hidden="true">
+    <span className="block text-4xl sm:text-5xl text-ink" aria-hidden="true">
       {word.split("").map((ch, i) => (
         <span
           key={i}
@@ -108,14 +108,14 @@ export default function Hero() {
   }
 
   return (
-    <section id="home" className="relative pt-32 pb-20 px-6 min-h-screen flex items-center overflow-hidden">
+    <section id="home" className="relative pt-24 pb-10 px-6 flex items-center overflow-hidden">
       <div className="absolute inset-0 grid-backdrop -z-10" />
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex items-center gap-2 text-amber font-display text-xs mb-10 justify-center lg:justify-start"
+          className="flex items-center gap-2 text-amber font-display text-xs mb-5 justify-center lg:justify-start"
         >
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber opacity-75" />
@@ -129,7 +129,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-10"
+          className="mb-5"
         >
           <div className="hidden md:flex items-center gap-6">
             <span className="flex-1 h-px bg-line" />
@@ -143,7 +143,7 @@ export default function Hero() {
             <span className="flex-1 h-px bg-line" />
           </div>
 
-          <h1 className="font-display font-bold text-center leading-[1.05] my-6 text-balance">
+          <h1 className="font-display font-bold text-center leading-[1.05] my-3 text-balance">
             <ParticleName />
           </h1>
 
@@ -170,7 +170,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="max-w-xl mx-auto lg:mx-0 mb-8"
+          className="max-w-xl mx-auto lg:mx-0 mb-5"
         >
           <div className="rounded-lg border border-line bg-surface/80 backdrop-blur px-4 py-3 font-display text-sm">
             <div className="flex items-center gap-1.5 mb-2 opacity-60">
@@ -189,9 +189,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
-          className="text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto lg:mx-0 text-center lg:text-left mb-8"
+          className="text-base text-ink-muted leading-relaxed max-w-2xl mx-auto lg:mx-0 text-center lg:text-left mb-5"
         >
-          Computer Science student building across two tracks — full-stack web apps with React,
+          Computer Science student building across two tracks, full stack web apps with React,
           Node.js and MongoDB, and cloud data pipelines with Snowflake, Kafka and Airflow.
         </motion.p>
 
@@ -199,7 +199,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm mb-10"
+          className="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm mb-6"
         >
           <div className="flex items-center gap-2 text-ink-muted">
             <MapPin className="w-4 h-4" />
@@ -215,7 +215,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.45 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10"
+          className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-6"
         >
           <Button
             size="lg"

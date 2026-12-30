@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="E-Digi Shop home page">
+<rect width="800" height="450" fill="#f4f1ea"/>
+<rect width="800" height="64" fill="#3a0f24"/>
+<rect x="36" y="16" width="32" height="32" rx="7" fill="#eaa400"/>
+<text x="52" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#3a0f24">E</text>
+<text x="80" y="40" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#ffffff">E-Digi Shop</text>
+<text x="650" y="40" font-family="Arial,sans-serif" font-size="15" fill="#ffffff">All Products</text>
+<text x="36" y="128" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#3a0f24">Phones, laptops, clothes</text>
+<text x="36" y="166" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#3a0f24">and books, in one shop</text>
+<text x="36" y="198" font-family="Arial,sans-serif" font-size="16" fill="#5c4a52">Cash on Delivery, JazzCash and Easypaisa</text>
+<g font-family="Arial,sans-serif">
+<rect x="36" y="232" width="220" height="176" rx="10" fill="#ffffff"/>
+<rect x="36" y="232" width="220" height="92" rx="10" fill="#d9e4e8"/>
+<text x="54" y="360" font-size="17" font-weight="700" fill="#3a0f24">Google Pixel 8</text>
+<text x="54" y="388" font-size="16" fill="#9a6a00">Rs 75,000</text>
+<rect x="290" y="232" width="220" height="176" rx="10" fill="#ffffff"/>
+<rect x="290" y="232" width="220" height="92" rx="10" fill="#e8dcc8"/>
+<text x="308" y="360" font-size="17" font-weight="700" fill="#3a0f24">Winter Jacket</text>
+<text x="308" y="388" font-size="16" fill="#9a6a00">Rs 6,999</text>
+<rect x="544" y="232" width="220" height="176" rx="10" fill="#ffffff"/>
+<rect x="544" y="232" width="220" height="92" rx="10" fill="#dce8dc"/>
+<text x="562" y="360" font-size="17" font-weight="700" fill="#3a0f24">Programming Book</text>
+<text x="562" y="388" font-size="16" fill="#9a6a00">Rs 1,499</text>
+</g>
+</svg>
