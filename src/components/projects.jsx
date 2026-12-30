@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
@@ -15,7 +15,25 @@ import ProjectReviews from "@/components/project-reviews"
 const C = { node: "#3ECF8E", react: "#58C4DC", amber: "#E8B85C", muted: "#8B94A3", cde: "#A78BFA" }
 
 const PROJECTS = [
-  // ---------- Web Dev ----------
+  {
+    category: "webdev",
+    title: "Property Mesh",
+    caseStudy: "property-mesh",
+    description: "Canadian real estate platform where I work full stack with the team, across {pages} live landing pages for condo buildings and new homes.",
+    image: "/images/property-mesh-preview.svg",
+    technologies: ["Full Stack", "CMS", "Technical SEO", "Landing Pages"],
+    live: "https://propertymesh.ca",
+    featured: true,
+    architecture: {
+      nodes: [
+        { id: "browser", label: "Browser", color: C.muted, position: [-3.6, 0, 0] },
+        { id: "site", label: "Property Mesh Site", color: C.react, position: [-1.2, 0.4, 0] },
+        { id: "condo", label: "Condo Building Pages", color: C.node, position: [1.6, 0.8, 0] },
+        { id: "newhomes", label: "New Home Pages", color: C.amber, position: [1.6, -0.8, 0] },
+      ],
+      edges: [["browser", "site"], ["site", "condo"], ["site", "newhomes"]],
+    },
+  },
   {
     category: "webdev",
     title: "Penlix",
@@ -38,22 +56,21 @@ const PROJECTS = [
     },
   },
   {
-    category: "webdev",
-    title: "Solar Saver",
-    description: "Solar quote site with pricing, coverage and a savings calculator for homeowners.",
-    image: "/images/solar-saver-dashboard.png",
-    technologies: ["React.js", "Vite", "Tailwind CSS"],
-    github: "https://github.com/Faizan-zia340/solar-saver-react",
-    live: "https://solar-saver-react.vercel.app/",
-    featured: false,
+    category: "cde",
+    title: "KUCIP",
+    caseStudy: "kucip",
+    description: "Team project in progress on Karachi heat and where new trees should go first. My work is the frontend and the backend.",
+    image: "/images/kucip-preview.svg",
+    technologies: ["Frontend", "Backend", "Heat Mapping", "Team Project"],
+    featured: true,
     architecture: {
       nodes: [
-        { id: "browser", label: "Browser", color: C.muted, position: [-2.5, 0, 0] },
-        { id: "react", label: "React App", color: C.react, position: [-0.5, 0.4, 0] },
-        { id: "state", label: "Component State", color: C.amber, position: [1.2, -0.3, 0] },
-        { id: "ui", label: "Rendered UI", color: C.node, position: [3, 0.2, 0] },
+        { id: "heat", label: "Karachi Heat Data", color: C.amber, position: [-3.6, 0, 0] },
+        { id: "team", label: "Team Data Work", color: C.muted, position: [-1.2, 0.5, 0] },
+        { id: "backend", label: "Backend, My Work", color: C.node, position: [1.2, -0.3, 0] },
+        { id: "frontend", label: "Frontend Map, My Work", color: C.react, position: [3.6, 0.3, 0] },
       ],
-      edges: [["browser", "react"], ["react", "state"], ["state", "ui"]],
+      edges: [["heat", "team"], ["team", "backend"], ["backend", "frontend"]],
     },
   },
   {
@@ -96,6 +113,26 @@ const PROJECTS = [
     },
   },
 
+  {
+    category: "webdev",
+    title: "Blogging Web",
+    caseStudy: "blogging-web",
+    description: "Write, manage and update your own blog posts with login. Every post here is written by its author.",
+    image: "/images/blogging-web-preview.svg",
+    technologies: ["JavaScript", "Firebase Auth", "Firestore"],
+    github: "https://github.com/Faizan-zia340/hackathon",
+    live: "https://blogging-web-lac.vercel.app/",
+    featured: false,
+    architecture: {
+      nodes: [
+        { id: "browser", label: "Browser", color: C.muted, position: [-3.6, 0, 0] },
+        { id: "js", label: "JavaScript", color: C.amber, position: [-1.2, 0.4, 0] },
+        { id: "auth", label: "Firebase Auth", color: C.react, position: [1.4, 0.8, 0] },
+        { id: "db", label: "Firestore", color: C.node, position: [1.4, -0.8, 0] },
+      ],
+      edges: [["browser", "js"], ["js", "auth"], ["js", "db"]],
+    },
+  },
   // ---------- CDE (Cloud / Data Engineering) ----------
   {
     category: "cde",
@@ -103,7 +140,7 @@ const PROJECTS = [
     image: "/images/cde/pakistan-weather-pipeline.png",
     description: "Serverless pipeline: OpenWeather API → S3 staging → Snowflake, scheduled by EventBridge.",
     technologies: ["AWS Lambda", "EventBridge", "S3", "Secrets Manager", "Snowflake", "Python"],
-    featured: true,
+    featured: false,
     architecture: {
       nodes: [
         { id: "api", label: "OpenWeather API", color: C.muted, position: [-4, 0, 0] },
@@ -123,7 +160,7 @@ const PROJECTS = [
     description: "Real-time stock data streamed through Kafka into an S3 data lake, cataloged and queried with Glue + Athena.",
     technologies: ["Apache Kafka", "AWS EC2", "S3", "Glue", "Athena", "Python"],
     github: "https://github.com/Faizan-zia340/kafka-stock-market-pipeline",
-    featured: true,
+    featured: false,
     architecture: {
       nodes: [
         { id: "source", label: "Stock Data Source", color: C.muted, position: [-4, 0, 0] },
@@ -245,7 +282,7 @@ const TABS = [
   { id: "cde", label: "CDE" },
 ]
 
-function TiltCard({ project, index, onOpen }) {
+function TiltCard({ project, index, onOpen, pages }) {
   const cardRef = useRef(null)
   const imageRef = useRef(null)
   const reduceMotion = useReducedMotion()
@@ -259,6 +296,10 @@ function TiltCard({ project, index, onOpen }) {
   const portalScale = useTransform(scrollYProgress, [0, 1], [1, 1.24])
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const isCde = project.category === "cde"
+  const description = project.description.replace(
+    "{pages} ",
+    pages ? `${pages.toLocaleString("en-US")} ` : ""
+  )
   // If the image file isn't in /public yet, fall back to the icon placeholder.
   const [imgFailed, setImgFailed] = useState(false)
   const showImage = project.image && !imgFailed
@@ -297,7 +338,7 @@ function TiltCard({ project, index, onOpen }) {
         <Card className="group bg-surface border-line hover:border-amber/40 glow-hover overflow-hidden">
           <CardContent className="p-6 flex flex-col">
             <button
-              onClick={() => onOpen(project)}
+              onClick={() => onOpen({ ...project, description })}
               className="relative rounded-lg overflow-hidden mb-4 border border-line w-full block cursor-pointer"
               aria-label={`View ${project.title} architecture`}
             >
@@ -359,7 +400,7 @@ function TiltCard({ project, index, onOpen }) {
               )}
             </button>
             <h3 className="font-display font-semibold text-ink mb-2">{project.title}</h3>
-            <p className="text-sm text-ink-muted mb-4 leading-relaxed">{project.description}</p>
+            <p className="text-sm text-ink-muted mb-4 leading-relaxed">{description}</p>
             {project.caseStudy && (
               <Link
                 href={`/projects/${project.caseStudy}`}
@@ -390,7 +431,7 @@ function TiltCard({ project, index, onOpen }) {
               )}
               {isCde ? (
                 <Button
-                  onClick={() => onOpen(project)}
+                  onClick={() => onOpen({ ...project, description })}
                   size="sm"
                   className="bg-amber text-void hover:bg-amber/90 flex-1 group/btn"
                 >
@@ -417,6 +458,16 @@ function TiltCard({ project, index, onOpen }) {
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null)
   const [tab, setTab] = useState("all")
+  const [pages, setPages] = useState(null)
+
+  useEffect(() => {
+    fetch("/api/property-mesh-pages")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.live && Number.isInteger(d.pages) && d.pages > 0) setPages(d.pages)
+      })
+      .catch(() => {})
+  }, [])
 
   const filtered = tab === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === tab)
 
@@ -452,7 +503,7 @@ export default function Projects() {
         <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, index) => (
-              <TiltCard key={project.title} project={project} index={index} onOpen={setActiveProject} />
+              <TiltCard key={project.title} project={project} index={index} onOpen={setActiveProject} pages={pages} />
             ))}
           </AnimatePresence>
         </motion.div>

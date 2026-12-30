@@ -42,7 +42,7 @@ const TIMELINE = [
       { icon: Award, text: "Penlix — AI content SaaS built with AI generation and RAG, generating and exporting marketing content." },
       { icon: TrendingUp, text: "Qarz-e-Hasna — interest-free loan application platform." },
       { icon: Users, text: "E-Digi-Shop — Firebase-backed e-commerce site." },
-      { icon: Code2, text: "Solar Saver — solar quote site with pricing and a savings calculator." },
+      { icon: Code2, text: "Blogging Web: write, manage and update your own blog posts with login, built with JavaScript and Firebase." },
       { icon: GraduationCap, text: "Trained at Saylani: 10-month Web and Mobile App Development program (Batch-11), Jan – Oct 2024." },
     ],
   },

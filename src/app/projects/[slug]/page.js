@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Github, ExternalLink } from "lucide-react"
 import { CASE_STUDIES, getCaseStudy } from "@/data/case-studies"
+import LivePagesText from "@/components/live-pages-text"
 
 export const dynamicParams = false
 
@@ -95,7 +96,7 @@ export default function CaseStudyPage({ params }) {
             <h2 className="text-xl font-display font-semibold mb-4">{s.heading}</h2>
             <ul className="space-y-3 list-disc pl-5 text-ink-muted leading-relaxed marker:text-amber">
               {s.bullets.map((b) => (
-                <li key={b}>{b}</li>
+                <li key={b}><LivePagesText text={b} /></li>
               ))}
             </ul>
           </section>

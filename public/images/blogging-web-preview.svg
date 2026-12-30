@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Blogging Web notebook post list">
+<rect width="800" height="450" fill="#ffffff"/>
+<rect x="0" width="88" height="450" fill="#f4f6f8"/>
+<circle cx="52" cy="55" r="11" fill="#eef1f4" stroke="#c7ced6" stroke-width="2"/><circle cx="52" cy="117" r="11" fill="#eef1f4" stroke="#c7ced6" stroke-width="2"/><circle cx="52" cy="179" r="11" fill="#eef1f4" stroke="#c7ced6" stroke-width="2"/><circle cx="52" cy="241" r="11" fill="#eef1f4" stroke="#c7ced6" stroke-width="2"/><circle cx="52" cy="303" r="11" fill="#eef1f4" stroke="#c7ced6" stroke-width="2"/><circle cx="52" cy="365" r="11" fill="#eef1f4" stroke="#c7ced6" stroke-width="2"/><circle cx="52" cy="427" r="11" fill="#eef1f4" stroke="#c7ced6" stroke-width="2"/><line x1="96" y1="150" x2="752" y2="150" stroke="#dbe3ea" stroke-width="2"/><line x1="96" y1="194" x2="752" y2="194" stroke="#dbe3ea" stroke-width="2"/><line x1="96" y1="238" x2="752" y2="238" stroke="#dbe3ea" stroke-width="2"/><line x1="96" y1="282" x2="752" y2="282" stroke="#dbe3ea" stroke-width="2"/><line x1="96" y1="326" x2="752" y2="326" stroke="#dbe3ea" stroke-width="2"/><line x1="96" y1="370" x2="752" y2="370" stroke="#dbe3ea" stroke-width="2"/><line x1="96" y1="414" x2="752" y2="414" stroke="#dbe3ea" stroke-width="2"/>
+<line x1="104" y1="0" x2="104" y2="450" stroke="#2563eb" stroke-width="3"/>
+<text x="128" y="78" font-family="Georgia,serif" font-size="44" font-weight="700" fill="#17202b">Blogging Web</text>
+<text x="130" y="112" font-family="Arial,sans-serif" font-size="18" fill="#5a6675">Your posts, written by you</text>
+<text x="128" y="182" font-family="Georgia,serif" font-size="27" font-weight="700" fill="#17202b">My first post</text>
+<text x="128" y="212" font-family="Arial,sans-serif" font-size="16" fill="#5a6675">written by me</text>
+<rect x="128" y="224" width="64" height="4" fill="#2563eb"/><text x="128" y="270" font-family="Georgia,serif" font-size="27" font-weight="700" fill="#17202b">Notes from today</text>
+<text x="128" y="300" font-family="Arial,sans-serif" font-size="16" fill="#5a6675">updated this morning</text>
+<rect x="128" y="312" width="64" height="4" fill="#2563eb"/><text x="128" y="358" font-family="Georgia,serif" font-size="27" font-weight="700" fill="#17202b">Things I learned</text>
+<text x="128" y="388" font-family="Arial,sans-serif" font-size="16" fill="#5a6675">saved with my login</text>
+<rect x="128" y="400" width="64" height="4" fill="#2563eb"/>
+</svg>

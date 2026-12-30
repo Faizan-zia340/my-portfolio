@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { Code2, Server, Wrench, Cloud } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 
-const WEB_APPS = ["Penlix", "Qarz-e-Hasna", "E-Digi-Shop", "Solar Saver"]
+const WEB_APPS = ["Penlix", "Qarz-e-Hasna", "E-Digi-Shop"]
 
 const SKILL_GROUPS = [
   {
@@ -16,6 +16,7 @@ const SKILL_GROUPS = [
       { name: "Tailwind CSS", used: WEB_APPS },
       { name: "Framer Motion", used: ["Penlix", "Qarz-e-Hasna", "E-Digi-Shop", "This portfolio"] },
       { name: "Next.js", used: ["This portfolio"] },
+      { name: "JavaScript", used: ["Blogging Web"] },
     ],
   },
   {
@@ -25,7 +26,8 @@ const SKILL_GROUPS = [
     skills: [
       { name: "Node.js & Express", used: ["Penlix", "Qarz-e-Hasna"] },
       { name: "MongoDB", used: ["Penlix", "Qarz-e-Hasna"] },
-      { name: "Firebase", used: ["E-Digi-Shop"] },
+      { name: "Firebase", used: ["E-Digi-Shop", "Blogging Web"] },
+      { name: "Frontend and Backend Development", used: ["Property Mesh", "KUCIP"] },
     ],
   },
   {
@@ -45,9 +47,10 @@ const SKILL_GROUPS = [
     color: "text-amber",
     skills: [
       { name: "Git & GitHub", used: ["Every project"] },
-      { name: "Vercel", used: WEB_APPS },
+      { name: "Vercel", used: [...WEB_APPS, "Blogging Web"] },
       { name: "Docker", used: ["Weather ETL (Airflow + Docker)", "Snowflake SCD"] },
       { name: "Replit", used: ["Property Mesh", "Penlix"] },
+      { name: "CMS and Technical SEO", used: ["Property Mesh"] },
     ],
   },
 ]

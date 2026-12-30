@@ -1,6 +1,32 @@
 // Every statement here comes from the project's own README, docs or code.
 export const CASE_STUDIES = [
   {
+    slug: "property-mesh",
+    title: "Property Mesh",
+    tagline: "Canadian real estate platform where I work full stack as part of the team.",
+    status: "Live site. My full stack role on the team is current.",
+    live: "https://propertymesh.ca",
+    image: "/images/property-mesh-preview.svg",
+    imageAlt: "Property Mesh cover with Toronto condo towers",
+    stack: ["Full Stack", "CMS", "Technical SEO", "Landing Pages"],
+    sections: [
+      {
+        heading: "What the site is",
+        bullets: [
+          "Property Mesh is a Canadian real estate platform with landing pages for condo buildings and new homes.",
+          "The platform has {pages} live landing pages. That number updates here from the live count, the same count shown in the stats and Experience sections of this portfolio.",
+        ],
+      },
+      {
+        heading: "The team and my part",
+        bullets: [
+          "I was part of the team while the site was still being prepared and tested. Other people on the team also built and worked on it, so the platform is team work, not mine alone.",
+          "My part is full stack work across the landing pages, including adding pages, finding and fixing page errors, checking duplicates, redirects and technical SEO.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "penlix",
     title: "Penlix",
     tagline: "AI content SaaS that writes blog posts, social posts and cold emails in 108 languages.",
@@ -44,6 +70,64 @@ export const CASE_STUDIES = [
       {
         heading: "Not live yet",
         bullets: ["Billing is not live yet. The app runs on free credits while payment setup is pending."],
+      },
+    ],
+  },
+  {
+    slug: "kucip",
+    title: "KUCIP",
+    tagline: "Team project in progress on Karachi heat and where new trees should go first.",
+    status: "In progress. There is no live demo yet.",
+    image: "/images/kucip-preview.svg",
+    imageAlt: "KUCIP cover with a Karachi heat map",
+    stack: ["Frontend", "Backend", "Heat Mapping"],
+    sections: [
+      {
+        heading: "What it is",
+        bullets: [
+          "KUCIP looks at how heat spreads across Karachi and where new trees should be planted first.",
+          "The aim is to show the hotter parts of the city on a map so tree planting can start where it helps most.",
+        ],
+      },
+      {
+        heading: "My part and the team",
+        bullets: [
+          "This is a team project and it is still in progress. The whole project is not my work alone.",
+          "My part is the frontend and the backend. The rest of the team works on the data side of the project.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "blogging-web",
+    title: "Blogging Web",
+    tagline: "Write, manage and update your own blog posts with login.",
+    status: "Live demo.",
+    live: "https://blogging-web-lac.vercel.app/",
+    github: "https://github.com/Faizan-zia340/hackathon",
+    image: "/images/blogging-web-preview.svg",
+    imageAlt: "Blogging Web cover with a notebook post list",
+    stack: ["JavaScript", "Firebase Auth", "Firestore"],
+    sections: [
+      {
+        heading: "What it does",
+        bullets: [
+          "Users sign up and log in, then write their own blog posts.",
+          "A user can update a post after publishing it and see the posts they have written.",
+        ],
+      },
+      {
+        heading: "How it works",
+        bullets: [
+          "The pages run on JavaScript in the browser.",
+          "Firebase Auth handles sign up and login. Firestore stores the posts.",
+        ],
+      },
+      {
+        heading: "Different from Penlix",
+        bullets: [
+          "Penlix generates content with AI. Blogging Web is the opposite side of writing. You write every post yourself, then manage and update it with your login.",
+        ],
       },
     ],
   },
