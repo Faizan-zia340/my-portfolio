@@ -249,15 +249,14 @@ function TiltCard({ project, index, onOpen }) {
   const cardRef = useRef(null)
   const imageRef = useRef(null)
   const reduceMotion = useReducedMotion()
-  // Portal zoom, Penlix only: scrolling into the card zooms its image.
-  // The image starts inset inside its frame, so the zoom grows it to
-  // fill the frame without cropping the text at the edges.
+  // Portal zoom on every project card: scrolling into the card zooms
+  // its image. The image starts inset inside its frame, so the zoom
+  // grows it to fill the frame without cropping the edges.
   const { scrollYProgress } = useScroll({
     target: imageRef,
     offset: ["start 0.95", "center 0.55"],
   })
   const portalScale = useTransform(scrollYProgress, [0, 1], [1, 1.24])
-  const isPenlix = project.title === "Penlix"
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const isCde = project.category === "cde"
   // If the image file isn't in /public yet, fall back to the icon placeholder.
@@ -303,21 +302,26 @@ function TiltCard({ project, index, onOpen }) {
               aria-label={`View ${project.title} architecture`}
             >
               {showImage && isCde ? (
-                <div className="relative w-full aspect-[2/1] bg-surface-2">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} pipeline diagram`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain p-1 group-hover:scale-105 transition-transform duration-500"
-                    onError={() => setImgFailed(true)}
-                  />
+                <div ref={imageRef} className="relative w-full aspect-[2/1] bg-surface-2 overflow-hidden">
+                  <motion.div
+                    className={reduceMotion ? "absolute inset-0" : "absolute inset-[10%]"}
+                    style={!reduceMotion ? { scale: portalScale } : undefined}
+                  >
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} pipeline diagram`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain p-1"
+                      onError={() => setImgFailed(true)}
+                    />
+                  </motion.div>
                 </div>
               ) : showImage ? (
                 <div ref={imageRef} className="relative w-full aspect-video bg-surface-2 overflow-hidden">
                   <motion.div
-                    className={isPenlix ? "absolute inset-[10%]" : "absolute inset-0"}
-                    style={isPenlix && !reduceMotion ? { scale: portalScale } : undefined}
+                    className={reduceMotion ? "absolute inset-0" : "absolute inset-[10%]"}
+                    style={!reduceMotion ? { scale: portalScale } : undefined}
                   >
                     <Image
                       src={project.image}
