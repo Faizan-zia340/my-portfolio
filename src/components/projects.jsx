@@ -120,8 +120,8 @@ const PROJECTS = [
     description: "Write, manage and update your own blog posts with login. Every post here is written by its author.",
     image: "/images/blogging-web-preview.svg",
     technologies: ["JavaScript", "Firebase Auth", "Firestore"],
-    github: "https://github.com/Faizan-zia340/hackathon",
-    live: "https://blogging-web-lac.vercel.app/",
+    github: "https://github.com/Faizan-zia340/blogging-web",
+    live: "https://blogging-web-smoky.vercel.app/",
     featured: false,
     architecture: {
       nodes: [
