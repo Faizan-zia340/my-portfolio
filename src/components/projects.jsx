@@ -295,8 +295,8 @@ const PROJECTS = [
   },
 ]
 
+// Add a tab here when a new track lands, for example Blockchain.
 const TABS = [
-  { id: "all", label: "All" },
   { id: "webdev", label: "Web Dev" },
   { id: "cde", label: "CDE" },
 ]
@@ -485,7 +485,7 @@ function TiltCard({ project, index, onOpen, pages }) {
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null)
-  const [tab, setTab] = useState("all")
+  const [tab, setTab] = useState(TABS[0].id)
   const [pages, setPages] = useState(null)
 
   useEffect(() => {
@@ -497,7 +497,7 @@ export default function Projects() {
       .catch(() => {})
   }, [])
 
-  const filtered = tab === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === tab)
+  const filtered = PROJECTS.filter((p) => p.category === tab)
 
   return (
     <section id="projects" className="py-24 px-6">
