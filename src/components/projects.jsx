@@ -56,7 +56,7 @@ const PROJECTS = [
     },
   },
   {
-    category: "cde",
+    category: "webdev",
     title: "KUCIP",
     caseStudy: "kucip",
     description: "Team project in progress on Karachi heat and where new trees should go first. My work is the frontend and the backend.",
@@ -401,7 +401,7 @@ function TiltCard({ project, index, onOpen, pages }) {
                   })()}
                 </div>
               )}
-              <div className="absolute inset-0 bg-void/0 group-hover:bg-void/50 transition-colors flex items-center justify-center">
+              <div className="absolute inset-0 bg-void/0 group-hover:bg-void/20 transition-colors flex items-end justify-end p-2">
                 <span className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-xs font-display text-ink bg-surface/90 px-3 py-1.5 rounded-full border border-line">
                   <Box className="w-3.5 h-3.5 text-amber" />
                   {isCde ? "View pipeline" : "View architecture"}
@@ -457,12 +457,21 @@ function TiltCard({ project, index, onOpen, pages }) {
                   Pipeline
                   <Workflow className="w-4 h-4 ml-2 group-hover/btn:rotate-12 transition-transform" />
                 </Button>
-              ) : (
+              ) : project.live ? (
                 <Button asChild size="sm" className="bg-amber text-void hover:bg-amber/90 flex-1 group/btn">
                   <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
                     Live
                     <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
                   </a>
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => onOpen({ ...project, description })}
+                  size="sm"
+                  className="bg-amber text-void hover:bg-amber/90 flex-1 group/btn"
+                >
+                  Architecture
+                  <Workflow className="w-4 h-4 ml-2 group-hover/btn:rotate-12 transition-transform" />
                 </Button>
               )}
             </div>
