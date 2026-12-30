@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Code2, GraduationCap, Award, Check, TrendingUp, Users, Calendar, MapPin, Cloud, Briefcase, Link } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
@@ -19,7 +19,7 @@ const TIMELINE = [
       "CMS management, redirects, landing pages and technical SEO for a Canadian real estate platform.",
     technologies: ["CMS", "301 redirects", "Technical SEO", "Replit"],
     achievements: [
-      { icon: TrendingUp, text: "Work across 3,500+ landing pages, 320+ projects, 45 cities and 118 developers." },
+      { icon: TrendingUp, text: "Work across {pages} landing pages, 320+ projects, 45 cities and 118 developers." },
       { icon: Check, text: "Add property pages, and find and fix errors as they appear." },
       { icon: Check, text: "Check pages for duplicates and resolve them." },
       { icon: Check, text: "Replace sold condo listings with the matching condo building page." },
@@ -37,12 +37,12 @@ const TIMELINE = [
     current: false,
     description:
       "Building and maintaining web applications end to end, from UI to API to database.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini", "Firebase", "Tailwind CSS"],
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "AI Generation", "Firebase", "Tailwind CSS"],
     achievements: [
-      { icon: Award, text: "Penlix — AI content SaaS built with Google Gemini and RAG, generating and exporting marketing content." },
+      { icon: Award, text: "Penlix — AI content SaaS built with AI generation and RAG, generating and exporting marketing content." },
       { icon: TrendingUp, text: "Qarz-e-Hasna — interest-free loan application platform." },
       { icon: Users, text: "E-Digi-Shop — Firebase-backed e-commerce site." },
-      { icon: Code2, text: "Solar Saver Dashboard — React energy dashboard with an optimized Vite build." },
+      { icon: Code2, text: "Blogging Web: write, manage and update your own blog posts with login, built with JavaScript and Firebase." },
       { icon: GraduationCap, text: "Trained at Saylani: 10-month Web and Mobile App Development program (Batch-11), Jan – Oct 2024." },
     ],
   },
@@ -111,10 +111,23 @@ const TIMELINE = [
 
 export default function Experience() {
   const [active, setActive] = useState(0)
+  const [pages, setPages] = useState(null)
   const job = TIMELINE[active]
 
+  useEffect(() => {
+    fetch("/api/property-mesh-pages")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.live && Number.isInteger(d.pages) && d.pages > 0) setPages(d.pages)
+      })
+      .catch(() => {})
+  }, [])
+
+  const fillPages = (text) =>
+    text.replace("{pages} ", pages ? `${pages.toLocaleString("en-US")} ` : "")
+
   return (
-    <section id="experience" className="py-24 px-6 bg-surface/40">
+    <section id="experience" className="py-16 px-6 bg-surface/40">
       <div className="container mx-auto">
         <div className="mb-12 max-w-2xl">
           <p className="font-display text-xs text-amber mb-3 section-eyebrow">02 / experience</p>
@@ -148,7 +161,7 @@ export default function Experience() {
           </div>
 
           {/* Active detail panel */}
-          <div className="min-h-[420px]">
+          <div>
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
@@ -191,7 +204,7 @@ export default function Experience() {
                       {job.achievements.map(({ icon: Icon, text }, i) => (
                         <div key={i} className="flex items-start gap-2.5 text-sm text-ink-muted">
                           <Icon className="w-4 h-4 text-amber mt-0.5 shrink-0" />
-                          <span>{text}</span>
+                          <span>{fillPages(text)}</span>
                         </div>
                       ))}
                     </div>

@@ -17,7 +17,7 @@ module.exports = {
         "surface-2": "hsl(222 22% 13%)",
         line: "hsl(220 18% 20%)",
         ink: "hsl(210 20% 92%)",
-        "ink-muted": "hsl(217 14% 68%)",
+        "ink-muted": "hsl(217 16% 76%)",
         node: "hsl(156 58% 55%)",
         reactc: "hsl(193 58% 61%)",
         amber: "hsl(38 72% 64%)",

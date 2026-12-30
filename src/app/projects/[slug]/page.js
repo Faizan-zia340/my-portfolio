@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Github, ExternalLink } from "lucide-react"
 import { CASE_STUDIES, getCaseStudy } from "@/data/case-studies"
+import LivePagesText from "@/components/live-pages-text"
 
 export const dynamicParams = false
 
@@ -44,14 +45,16 @@ export default function CaseStudyPage({ params }) {
         <p className="text-lg text-ink-muted leading-relaxed mb-6">{c.tagline}</p>
 
         <div className="flex flex-wrap gap-3 mb-8">
-          <a
-            href={c.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-line text-sm hover:border-amber/50 hover:text-amber transition-colors"
-          >
-            <Github className="w-4 h-4" /> Code
-          </a>
+          {c.github && (
+            <a
+              href={c.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-line text-sm hover:border-amber/50 hover:text-amber transition-colors"
+            >
+              <Github className="w-4 h-4" /> Code
+            </a>
+          )}
           {c.live && (
             <a
               href={c.live}
@@ -93,7 +96,7 @@ export default function CaseStudyPage({ params }) {
             <h2 className="text-xl font-display font-semibold mb-4">{s.heading}</h2>
             <ul className="space-y-3 list-disc pl-5 text-ink-muted leading-relaxed marker:text-amber">
               {s.bullets.map((b) => (
-                <li key={b}>{b}</li>
+                <li key={b}><LivePagesText text={b} /></li>
               ))}
             </ul>
           </section>

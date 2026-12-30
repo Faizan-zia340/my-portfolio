@@ -46,7 +46,7 @@ export default function HeroOrbit() {
     const draw = () => {
       t += reduced ? 0 : 0.016
       ctx.clearRect(0, 0, w, h)
-      const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 34
+      const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 48
 
       for (const ring of [0.62, 0.95]) {
         ctx.beginPath()
@@ -105,10 +105,10 @@ export default function HeroOrbit() {
       <canvas
         ref={ref}
         aria-label="Interactive orbit of React, Node, MongoDB, Snowflake, Kafka and Airflow around faizan.dev. Move your cursor over it and the nodes scatter."
-        className="block w-full h-72 lg:h-[26rem] cursor-crosshair touch-none"
+        className="block w-full h-64 lg:h-80 cursor-crosshair touch-none"
       />
       <p className="absolute bottom-3 left-0 right-0 text-center font-display text-[11px] text-ink-muted pointer-events-none">
-        move your cursor here — tickle the stack
+        move your cursor here, tickle the stack
       </p>
     </div>
   )

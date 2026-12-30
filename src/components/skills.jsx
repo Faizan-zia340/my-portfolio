@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { Code2, Server, Wrench, Cloud } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 
-const WEB_APPS = ["Penlix", "Qarz-e-Hasna", "E-Digi-Shop", "Solar Saver"]
+const WEB_APPS = ["Penlix", "Qarz-e-Hasna", "E-Digi-Shop"]
 
 const SKILL_GROUPS = [
   {
@@ -12,10 +12,11 @@ const SKILL_GROUPS = [
     icon: Code2,
     color: "text-react",
     skills: [
-      { name: "React", used: WEB_APPS },
+      { name: "React", used: [...WEB_APPS, "SMIT-LMS"] },
       { name: "Tailwind CSS", used: WEB_APPS },
       { name: "Framer Motion", used: ["Penlix", "Qarz-e-Hasna", "E-Digi-Shop", "This portfolio"] },
       { name: "Next.js", used: ["This portfolio"] },
+      { name: "JavaScript", used: ["Blogging Web", "SMIT-LMS"] },
     ],
   },
   {
@@ -23,10 +24,10 @@ const SKILL_GROUPS = [
     icon: Server,
     color: "text-node",
     skills: [
-      { name: "Node.js & Express", used: ["Penlix"] },
-      { name: "MongoDB", used: ["Penlix"] },
-      { name: "Firebase", used: ["E-Digi-Shop"] },
-      { name: "Supabase", used: ["NEXUS-AI (in progress)"] },
+      { name: "Node.js & Express", used: ["Penlix", "Qarz-e-Hasna"] },
+      { name: "MongoDB", used: ["Penlix", "Qarz-e-Hasna"] },
+      { name: "Firebase", used: ["E-Digi-Shop", "Blogging Web"] },
+      { name: "Frontend and Backend Development", used: ["Property Mesh", "KUCIP"] },
     ],
   },
   {
@@ -46,9 +47,10 @@ const SKILL_GROUPS = [
     color: "text-amber",
     skills: [
       { name: "Git & GitHub", used: ["Every project"] },
-      { name: "Vercel", used: WEB_APPS },
+      { name: "Vercel", used: [...WEB_APPS, "Blogging Web", "SMIT-LMS"] },
       { name: "Docker", used: ["Weather ETL (Airflow + Docker)", "Snowflake SCD"] },
       { name: "Replit", used: ["Property Mesh", "Penlix"] },
+      { name: "CMS and Technical SEO", used: ["Property Mesh"] },
     ],
   },
 ]
@@ -63,7 +65,7 @@ export default function Skills() {
             Skills, and where I used them
           </h2>
           <p className="text-ink-muted text-lg leading-relaxed">
-            Every skill is tied to a project you can open above.
+            Each skill names where I used it.
           </p>
         </div>
 

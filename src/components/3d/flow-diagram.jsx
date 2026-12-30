@@ -22,14 +22,14 @@ function FlowNode({ label, color, position }) {
   return (
     <group ref={meshRef} position={position}>
       <mesh>
-        <boxGeometry args={[1.15, 0.55, 0.22]} />
+        <boxGeometry args={[0.9, 0.42, 0.18]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} toneMapped={false} />
       </mesh>
-      <Html center distanceFactor={11} style={{ pointerEvents: "none" }}>
+      <Html center distanceFactor={13} style={{ pointerEvents: "none" }} zIndexRange={[10, 0]}>
         <div
           style={{
             fontFamily: "var(--font-mono), monospace",
-            fontSize: "12px",
+            fontSize: "11px",
             fontWeight: 600,
             color: "#E8ECF1",
             background: "rgba(10, 14, 20, 0.88)",
@@ -102,14 +102,18 @@ function Scene({ nodes, edges, target }) {
         enablePan={false}
         minDistance={3}
         maxDistance={16}
-        autoRotate={!reduceMotion}
-        autoRotateSpeed={0.8}
+        autoRotate={false}
       />
     </>
   )
 }
 
-export default function FlowDiagram3D({ nodes, edges, className = "" }) {
+export default function FlowDiagram3D({ nodes: rawNodes, edges, className = "" }) {
+  // Spread nodes out so labels do not sit on top of each other.
+  const nodes = rawNodes.map((n) => ({
+    ...n,
+    position: [n.position[0] * 1.18, n.position[1] * 1.35, n.position[2]],
+  }))
   // Auto-frame the camera on the diagram's actual bounding box so every
   // project's flow (whatever its node spread) fills the canvas evenly
   // instead of leaving dead space above or below.
@@ -125,7 +129,7 @@ export default function FlowDiagram3D({ nodes, edges, className = "" }) {
         Math.hypot(n.position[0] - c[0], n.position[1] - c[1], n.position[2] - c[2])
       )
     )
-    return { center: c, distance: radius * 2.4 + 3.5 }
+    return { center: c, distance: radius * 1.9 + 2.6 }
   }, [nodes])
 
   const camPos = [center[0], center[1] + distance * 0.15, center[2] + distance]
