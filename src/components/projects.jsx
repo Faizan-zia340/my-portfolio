@@ -250,11 +250,13 @@ function TiltCard({ project, index, onOpen }) {
   const imageRef = useRef(null)
   const reduceMotion = useReducedMotion()
   // Portal zoom, Penlix only: scrolling into the card zooms its image.
+  // The image starts inset inside its frame, so the zoom grows it to
+  // fill the frame without cropping the text at the edges.
   const { scrollYProgress } = useScroll({
     target: imageRef,
-    offset: ["start end", "center center"],
+    offset: ["start 0.95", "center 0.55"],
   })
-  const portalScale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
+  const portalScale = useTransform(scrollYProgress, [0, 1], [1, 1.24])
   const isPenlix = project.title === "Penlix"
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const isCde = project.category === "cde"
@@ -314,7 +316,7 @@ function TiltCard({ project, index, onOpen }) {
               ) : showImage ? (
                 <div ref={imageRef} className="relative w-full aspect-video bg-surface-2 overflow-hidden">
                   <motion.div
-                    className="absolute inset-0"
+                    className={isPenlix ? "absolute inset-[10%]" : "absolute inset-0"}
                     style={isPenlix && !reduceMotion ? { scale: portalScale } : undefined}
                   >
                     <Image
