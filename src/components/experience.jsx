@@ -37,9 +37,9 @@ const TIMELINE = [
     current: false,
     description:
       "Building and maintaining web applications end to end, from UI to API to database.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini", "Firebase", "Tailwind CSS"],
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "AI Generation", "Firebase", "Tailwind CSS"],
     achievements: [
-      { icon: Award, text: "Penlix — AI content SaaS built with Google Gemini and RAG, generating and exporting marketing content." },
+      { icon: Award, text: "Penlix — AI content SaaS built with AI generation and RAG, generating and exporting marketing content." },
       { icon: TrendingUp, text: "Qarz-e-Hasna — interest-free loan application platform." },
       { icon: Users, text: "E-Digi-Shop — Firebase-backed e-commerce site." },
       { icon: Code2, text: "Solar Saver — solar quote site with pricing and a savings calculator." },

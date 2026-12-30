@@ -22,7 +22,7 @@ const PROJECTS = [
     caseStudy: "penlix",
     description: "AI content SaaS for generating, refining, organizing and exporting marketing content.",
     image: "/images/penlix-preview.svg",
-    technologies: ["React.js", "Express.js", "MongoDB", "Google Gemini", "RAG"],
+    technologies: ["React.js", "Express.js", "MongoDB", "AI Generation", "RAG"],
     live: "https://penlix-ecru.vercel.app/",
     featured: true,
     architecture: {
@@ -31,10 +31,10 @@ const PROJECTS = [
         { id: "react", label: "React Client", color: C.react, position: [-2.1, 0.7, 0] },
         { id: "api", label: "Express API", color: C.amber, position: [0, -0.5, 0] },
         { id: "rag", label: "RAG Retrieval", color: C.amber, position: [0, 1.3, 0.5] },
-        { id: "gemini", label: "Google Gemini", color: C.node, position: [2.2, 0.7, 0] },
+        { id: "ai", label: "AI Model", color: C.node, position: [2.2, 0.7, 0] },
         { id: "db", label: "MongoDB", color: C.node, position: [2.2, -0.9, 0] },
       ],
-      edges: [["browser", "react"], ["react", "api"], ["api", "rag"], ["api", "gemini"], ["api", "db"]],
+      edges: [["browser", "react"], ["react", "api"], ["api", "rag"], ["api", "ai"], ["api", "db"]],
     },
   },
   {
