@@ -19,7 +19,7 @@ const TIMELINE = [
       "CMS management, redirects, landing pages and technical SEO for a Canadian real estate platform.",
     technologies: ["CMS", "301 redirects", "Technical SEO", "Replit"],
     achievements: [
-      { icon: TrendingUp, text: "Work across {pages} landing pages, 320+ projects, 45 cities and 118 developers." },
+      { icon: TrendingUp, text: "Work across {pages} landing pages in {areas} cities and areas, with 320+ projects and 118 developers." },
       { icon: Check, text: "Add property pages, and find and fix errors as they appear." },
       { icon: Check, text: "Check pages for duplicates and resolve them." },
       { icon: Check, text: "Replace sold condo listings with the matching condo building page." },
@@ -112,6 +112,7 @@ const TIMELINE = [
 export default function Experience() {
   const [active, setActive] = useState(0)
   const [pages, setPages] = useState(null)
+  const [areas, setAreas] = useState(null)
   const job = TIMELINE[active]
 
   useEffect(() => {
@@ -119,12 +120,15 @@ export default function Experience() {
       .then((r) => r.json())
       .then((d) => {
         if (d.live && Number.isInteger(d.pages) && d.pages > 0) setPages(d.pages)
+        if (d.live && Number.isInteger(d.areas) && d.areas > 0) setAreas(d.areas)
       })
       .catch(() => {})
   }, [])
 
   const fillPages = (text) =>
-    text.replace("{pages} ", pages ? `${pages.toLocaleString("en-US")} ` : "")
+    text
+      .replace("{pages} ", pages ? `${pages.toLocaleString("en-US")} ` : "")
+      .replace("{areas} ", areas ? `${areas} ` : "")
 
   return (
     <section id="experience" className="py-16 px-6 bg-surface/40">

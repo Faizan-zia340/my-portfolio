@@ -117,7 +117,7 @@ const PROJECTS = [
     category: "webdev",
     title: "Blogging Web",
     caseStudy: "blogging-web",
-    description: "Write, manage and update your own blog posts with login. Every post here is written by its author.",
+    description: "Read everyone's posts without login, newest first. Write your own with login, with your name on every post, plus likes, comments, sharing and notifications.",
     image: "/images/blogging-web-preview.svg",
     technologies: ["JavaScript", "Firebase Auth", "Firestore"],
     github: "https://github.com/Faizan-zia340/blogging-web",
