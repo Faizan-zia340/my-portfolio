@@ -342,20 +342,20 @@ function TiltCard({ project, index, onOpen, pages }) {
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.35, delay: (index % 3) * 0.06 }}
       style={{ perspective: 1000 }}
-      className=""
+      className="h-full"
     >
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={resetTilt}
-        className=""
+        className="h-full"
         style={{
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           transition: "transform 0.15s ease-out",
         }}
       >
-        <Card className="group bg-surface border-line hover:border-amber/40 glow-hover overflow-hidden">
-          <CardContent className="p-6 flex flex-col">
+        <Card className="group bg-surface border-line hover:border-amber/40 glow-hover overflow-hidden h-full">
+          <CardContent className="p-6 flex flex-col h-full">
             <button
               onClick={() => onOpen({ ...project, description })}
               className="relative rounded-lg overflow-hidden mb-4 border border-line w-full block cursor-pointer"
@@ -528,7 +528,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, index) => (
               <TiltCard key={project.title} project={project} index={index} onOpen={setActiveProject} pages={pages} />
