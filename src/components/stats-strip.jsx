@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react"
 
 // Pages count is the exact live number from Property Mesh, refreshed
-// daily by /api/property-mesh-pages. The fallback is the count read
-// from the public sitemap on 2026-12-28.
-const FALLBACK_PAGES = 3179
+// hourly by /api/property-mesh-pages. The fallback is the count read
+// from the public sitemap on 2026-12-31.
+const FALLBACK_PAGES = 3228
+const FALLBACK_AREAS = 69
 
 function CountUp({ target, start }) {
   const [value, setValue] = useState(0)
@@ -34,12 +35,14 @@ export default function StatsStrip() {
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)
   const [pages, setPages] = useState(FALLBACK_PAGES)
+  const [areas, setAreas] = useState(FALLBACK_AREAS)
 
   useEffect(() => {
     fetch("/api/property-mesh-pages")
       .then((r) => r.json())
       .then((d) => {
         if (Number.isInteger(d.pages) && d.pages > 0) setPages(d.pages)
+        if (Number.isInteger(d.areas) && d.areas > 0) setAreas(d.areas)
       })
       .catch(() => {})
   }, [])
@@ -62,9 +65,9 @@ export default function StatsStrip() {
 
   const stats = [
     { value: pages, label: "landing pages live at Property Mesh" },
-    { value: 45, label: "cities covered at Property Mesh" },
+    { value: areas, label: "cities and areas covered at Property Mesh" },
     { value: 7, label: "cloud data pipelines built" },
-    { value: 4, label: "web apps live" },
+    { value: 6, label: "web apps live" },
   ]
 
   return (

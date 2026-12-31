@@ -101,26 +101,28 @@ export const CASE_STUDIES = [
   {
     slug: "blogging-web",
     title: "Blogging Web",
-    tagline: "Write, manage and update your own blog posts with login.",
+    tagline: "Read everyone's posts without login. Write your own with your name on it.",
     status: "Live demo.",
     live: "https://blogging-web-smoky.vercel.app/",
     github: "https://github.com/Faizan-zia340/blogging-web",
     image: "/images/blogging-web-preview.svg",
-    imageAlt: "Blogging Web cover with a notebook post list",
+    imageAlt: "Blogging Web home page with posts and writer names",
     stack: ["JavaScript", "Firebase Auth", "Firestore"],
     sections: [
       {
         heading: "What it does",
         bullets: [
-          "Users sign up and log in, then write their own blog posts.",
-          "A user can update a post after publishing it and see the posts they have written.",
+          "Everyone can read all posts without login, with the newest post first and the writer name on every post.",
+          "Users sign up and log in to write, update and delete their own posts. Forgot password is on the login page.",
+          "Readers can like and comment on a post, and share it on WhatsApp, Facebook, X, Threads and Instagram, or copy the link.",
+          "When someone likes or comments on your post, a bell in the header shows a notification with their name.",
         ],
       },
       {
         heading: "How it works",
         bullets: [
           "The pages run on JavaScript in the browser.",
-          "Firebase Auth handles sign up and login. Firestore stores the posts.",
+          "Firebase Auth handles sign up and login. Firestore stores the posts, likes, comments and notifications, and its rules make sure only the writer can change their own post.",
         ],
       },
       {
