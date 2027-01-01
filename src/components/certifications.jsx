@@ -52,7 +52,6 @@ const SNOWFLAKE_BADGES = [
     program: "Snowflake Hands-On Essentials",
     image: "/images/certifications/snowflake-collaboration-marketplace.png",
     issued: "May 2026",
-    credentialUrl: "https://achieve.snowflake.com/9e860321-8520-4b59-be22-8ea1dd841a23",
   },
 ]
 
@@ -81,7 +80,7 @@ const WEB_CERTS = [
 function BadgeCard({ cert, index }) {
   const content = (
     <Card className="bg-surface border-line hover:border-amber/40 card-lift h-full group">
-      <CardContent className="p-5 flex flex-col items-center text-center">
+      <CardContent className="p-5 flex flex-col items-center text-center h-full">
         <div className="relative w-28 h-28 mb-3">
           <Image
             src={cert.image}
@@ -91,32 +90,22 @@ function BadgeCard({ cert, index }) {
             className="object-contain group-hover:scale-105 transition-transform duration-300"
           />
         </div>
-        <h4 className="font-display font-semibold text-ink text-sm leading-snug">{cert.title}</h4>
+        <h4 className="font-display font-semibold text-ink text-sm leading-snug min-h-10 flex items-start justify-center">{cert.title}</h4>
         <p className="text-xs text-ink-muted mt-1">{cert.program}</p>
         {cert.issued && <p className="text-[11px] text-ink-muted mt-1">Issued {cert.issued}</p>}
-        {cert.credentialUrl && (
-          <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-amber group-hover:underline">
-            Verify <ExternalLink className="w-3 h-3" />
-          </span>
-        )}
       </CardContent>
     </Card>
   )
 
   return (
     <motion.div
+      className="h-full"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.4, delay: (index % 5) * 0.06 }}
     >
-      {cert.credentialUrl ? (
-        <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer" className="block h-full">
-          {content}
-        </a>
-      ) : (
-        content
-      )}
+      {content}
     </motion.div>
   )
 }
@@ -143,7 +132,7 @@ function DetailCard({ cert, index }) {
       transition={{ duration: 0.4, delay: index * 0.06 }}
     >
       <Card className="group bg-surface border-line hover:border-amber/40 card-lift h-full overflow-hidden">
-        <CardContent className="p-0 h-full">
+        <CardContent className="p-0 h-full flex flex-col">
           {href ? (
             <a
               href={href}
@@ -157,7 +146,7 @@ function DetailCard({ cert, index }) {
           ) : (
             thumb
           )}
-          <div className="p-5 min-w-0 flex flex-col justify-center">
+          <div className="p-5 min-w-0 flex flex-col flex-1">
             <h4 className="font-display font-semibold text-ink text-sm leading-snug">{cert.title}</h4>
             <p className="text-sm text-react mt-0.5">{cert.issuer}</p>
             <p className="text-xs text-ink-muted mt-1">{cert.period}</p>
@@ -169,7 +158,7 @@ function DetailCard({ cert, index }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs text-amber hover:underline"
+                className="mt-auto pt-3 inline-flex items-center gap-1.5 text-xs text-amber hover:underline"
               >
                 <FileText className="w-3.5 h-3.5" />
                 View certificate
@@ -206,7 +195,7 @@ export default function Certifications() {
         </div>
 
         <h3 className="font-display text-sm text-ink-muted mb-5">Snowflake Hands-On Essentials</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 items-start">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
           {SNOWFLAKE_BADGES.map((cert, index) => (
             <BadgeCard key={cert.title} cert={cert} index={index} />
           ))}
