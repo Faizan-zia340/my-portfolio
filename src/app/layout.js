@@ -1,4 +1,5 @@
 import { JetBrains_Mono, Manrope } from "next/font/google";
+import Preloader from "@/components/preloader";
 import "./globals.css";
 
 const mono = JetBrains_Mono({
@@ -107,6 +108,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
         />
+        <Preloader />
         {children}
       </body>
     </html>
